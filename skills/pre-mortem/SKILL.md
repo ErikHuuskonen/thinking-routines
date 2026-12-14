@@ -1,0 +1,59 @@
+---
+name: pre-mortem
+description: Find the weak points of a plan before committing to it by assuming it has already failed and explaining why. Use for projects, launches, decisions and changes that can still be adjusted.
+argument-hint: "[problem, or empty to use the conversation]"
+disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+tags: [risk, planning, decision-making]
+---
+
+# Pre-mortem
+
+Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` on this problem: $ARGUMENTS
+(If no problem is given above, use the problem being discussed in the current conversation.)
+
+## Purpose
+
+Expose the ways a plan is likely to fail while it can still be changed. Treating the failure as already certain,
+and explaining it after the fact, finds more and more candid causes than asking what might go wrong.
+
+## When not to use
+
+- The failure has already happened: look for its cause instead (e.g. `five-whys`).
+- There is no concrete plan yet, only a goal: make the plan first.
+- The plan can no longer be changed or stopped: there is nothing to strengthen.
+
+## Input
+
+- The plan: what will be done, by whom, and what it is meant to achieve.
+- Who or what is involved or affected (people, systems, outside parties), if known.
+
+## Steps
+
+1. What is the plan, what outcome would count as success, and on what date will that be judged?
+   Done when: the main actions, an observable success outcome and a judgement date are written down.
+2. It is now that date; the plan was carried out as written and failed badly. What does the failure look like?
+   Done when: the failure is described in the past tense as an observed outcome, not as a risk.
+3. From which distinct viewpoints could the failure be explained?
+   Done when: at least three viewpoints that would see the plan differently (roles, affected parties, a sceptic).
+4. Looking back from each viewpoint, separately, why did the plan fail?        → steps/04-explain-failure.md
+   Done when: every viewpoint has its own list of reasons, each stated as something that happened.
+5. Which further reasons, including ones awkward to say aloud, are still missing from every list?
+   REPEAT 5 UNTIL a round adds no new reason that differs in substance (MAX 3)
+6. Which reasons are the most serious threats to the plan?
+   Done when: duplicates are merged, each reason is rated for likelihood and damage, and at most five are selected.
+   IF no reason is both plausible and damaging GOTO 9
+7. What change to the plan prevents each selected threat or limits its damage?
+   Done when: each threat has a concrete change, or is accepted with a stated reason, or is marked as unsolvable.
+8. If the changed plan failed, would any of the changes be among the reasons?
+   IF a change introduces a new serious threat GOTO 6 (MAX 1)
+9. What early sign would show each remaining threat starting to happen, and when will the list be reviewed?
+   Done when: each selected threat has an observable sign, and review dates during the plan are set.
+
+## Output
+
+1. The failure as imagined in step 2, in one sentence.
+2. A table *reason · viewpoint · likelihood · damage · selected?*.
+3. A table *threat · change to the plan (or accepted / unsolvable) · early sign*.
+4. A decision: proceed as changed, or rethink the plan (if a threat is unsolvable and would defeat the goal), with
+   the reasons, and the review dates.

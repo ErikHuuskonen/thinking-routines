@@ -5,3 +5,4 @@ Columns: routine (run as /<name> or /thinking-routines:<name>) · steps · loops
 
 - [add-routine](skills/add-routine/SKILL.md) · 12 steps · ⑂4 · Turn the thinking method in material the user gives (book, essay, paper, video or podcast transcript, notes, conversation) into a new executable routine in this bank. `meta, proceduralization, routine-design`
 - [five-whys](skills/five-whys/SKILL.md) · 5 steps · ↻1 ⑂1 · Find the root cause of a concrete problem by asking "why?" repeatedly until you reach a cause you can act on. Use for incidents, recurring failures and process problems. `root-cause, problem-solving`
+- [pre-mortem](skills/pre-mortem/SKILL.md) · 9 steps · ↻1 ⑂2 · Find the weak points of a plan before committing to it by assuming it has already failed and explaining why. Use for projects, launches, decisions and changes that can still be adjusted. `risk, planning, decision-making`

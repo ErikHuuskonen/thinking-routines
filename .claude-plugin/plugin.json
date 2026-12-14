@@ -1,9 +1,10 @@
 {
   "name": "thinking-routines",
   "description": "A bank of thinking routines: ordered question lists that Claude runs on the problem in the current conversation.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Erik Huuskonen"
   },
-  "repository": "https://github.com/ErikHuuskonen/thinking-routines"
+  "repository": "https://github.com/ErikHuuskonen/thinking-routines",
+  "license": "MIT"
 }
