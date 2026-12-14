@@ -1,0 +1,78 @@
+---
+name: essence-analogy
+description: Understand a new or puzzling situation, or test an analogy already in use, by separating its surface from its essence and comparing it with situations from other domains that share that essence.
+argument-hint: "[situation or analogy, or empty to use the conversation]"
+disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+tags: [analogy, framing, understanding, creativity]
+---
+
+# Essence analogy
+
+<!-- run-rules: generated from templates/RUN_RULES.md by tools/build_index.py; do not edit here -->
+## How to run
+
+Problem given with the command: $ARGUMENTS
+(If none is given, use the problem being discussed in the current conversation. Ask only if it is missing or ambiguous.)
+
+- Start with `Routine: <name>` (the `name:` of this file's frontmatter, e.g. `Routine: five-whys`), then `Problem: <one sentence>`, then the `## Input` items, taken from the conversation.
+- Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.
+  If a step does not apply, write `Not applicable:` and one reason.
+- `→ step-guides/…`: read that file in this routine's folder (`${CLAUDE_SKILL_DIR}`) when you reach the step, not before.
+- `Done when:` must hold before you move on.
+- `REPEAT a-b UNTIL c (MAX k)`: after step b, if c is false and fewer than k rounds are done, go back to step a.
+- `IF c GOTO N` / `IF c GOTO END`: after the step, if c holds, jump. A backward jump has `(MAX k)`: take it at most k times.
+- Ask the user only for what only they know; get anything else yourself (files, commands, the conversation).
+- Finish with the `## Output`, then as the very last line `Trace: <step numbers in executed order, one per round> END`.
+- If your turn ends before the routine is finished (you ask the user, or the user pauses) and the routine has more
+  than 8 steps, first save the state file described in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` §4.
+<!-- /run-rules -->
+
+## Purpose
+
+Every situation is understood through some comparison, usually one that came to mind unnoticed. Make that comparison
+visible, strip the situation down to what is really going on, and then choose comparisons for that core instead of
+for the look of the situation, so that they suggest ideas worth checking rather than conclusions taken on trust.
+
+## When not to use
+
+- A tested procedure, a rule or data already answers the question: apply it.
+- The answer must rest on evidence alone (a proof, an audit, a diagnosis): an analogy can suggest what to check,
+  not settle it.
+- The situation is plainly a known case with known handling, and no one doubts the framing.
+
+## Input
+
+- The situation: what is happening, who or what is involved, and what is puzzling about it.
+- What is wanted: to understand it, decide, explain it to someone, or find a new idea.
+- Any comparison or label already being used for it.
+
+## Steps
+
+1. What is the situation in its own concrete terms, and what do you want from it?
+   Done when: the parts, what happens between them, and the aim (understand, decide, explain, find an idea) are written.
+2. Which comparison, label or familiar case came to mind first, and what conclusion does it already push?
+   Done when: the first framing and its implied conclusion are written, or "none came to mind".
+3. Which features are surface: particular to this case, and changeable without changing what is going on?
+4. What is the essence: the roles, relations and aims that remain when the surface is removed? → step-guides/04-essence.md
+   Done when: one sentence that keeps the situation recognisable with every concrete noun replaced by a role.
+5. Exaggerated into a vivid, familiar scene, does the essence still feel like the original situation?
+   IF the exaggerated scene feels different in kind GOTO 4 (MAX 2)
+6. Of what is the situation an instance, from narrow to very general?                → step-guides/06-levels.md
+   Done when: at least three labels from narrow to broad; a new name is coined if no existing word fits a level.
+7. Which situations from other domains share this essence?                           → step-guides/07-analogues.md
+   Done when: at least three candidates, at least one far from the situation's domain, each chosen for the essence.
+8. For each candidate, what corresponds to what, and where does the correspondence break?
+   Done when: each candidate maps the roles of step 4 and names at least one difference that matters here.
+   IF no candidate maps the essence without a break that defeats the aim GOTO 6 (MAX 2)
+9. Does the first framing from step 2 share the essence, or only the surface, and was its conclusion justified?
+   Done when: the first framing is kept, corrected or dropped, with the reason.
+10. What does the best analogue suggest here, and how can each suggestion be checked without the analogy?
+    Done when: every suggestion (cause, prediction, action, explanation) has a check that does not rely on the analogy.
+
+## Output
+
+1. The essence in one sentence (step 4) and a short name for it (from step 6).
+2. A table *analogue · what maps to what · where it breaks · kept?*.
+3. The first framing: kept, corrected or dropped, and why (step 9).
+4. A table *suggestion · from which analogue · how to check it*.
