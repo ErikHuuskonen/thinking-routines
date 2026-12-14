@@ -68,6 +68,21 @@ class PreMortemTraceTests(unittest.TestCase):
         self.assertIn("skipped by branch: 7, 8", text)
 
 
+class RoutineNameTests(unittest.TestCase):
+    """The 'Routine:' line may name the folder, 'plugin:folder' or the routine's title."""
+
+    def test_folder_prefixed_and_title_forms_resolve(self):
+        for label in ("five-whys", "`thinking-routines:five-whys`", "Five Whys", "**Five whys**"):
+            self.assertEqual(check_trace.resolve_name(label), "five-whys", label)
+
+    def test_title_with_apostrophe_is_checked(self):
+        verdict, _ = check_trace.report(run_text("Polya's four phases", "1 2 3 4 5 6 7 13 14 15 16 17 END"))
+        self.assertTrue(verdict.startswith("✓ polya-four-phases"), verdict)
+
+    def test_unknown_label_resolves_to_none(self):
+        self.assertIsNone(check_trace.resolve_name("Not a routine"))
+
+
 class InProgressAndHookTests(unittest.TestCase):
     """No trace yet, unknown routines, and the Stop hook entry point."""
 

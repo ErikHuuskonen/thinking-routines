@@ -70,9 +70,10 @@ Rules for every step:
 
 ## 4. State (long runs only)
 
-Keep state in the conversation for short runs. Write a state file only when the routine has more than 8 steps or the
-user asks to pause: `~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository.
-Update it after each step, before the next one.
+The conversation holds the state while the run continues. Write the state file only when your turn ends before the
+routine is finished (you ask the user something, or the user pauses) and the routine has more than 8 steps:
+`~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository. Rewrite it each time
+the turn ends mid-run; a run finished in one turn needs no state file.
 
 ```
 # Run: <name>

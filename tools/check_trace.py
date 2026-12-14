@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import IF_RE, REPEAT_RE, ROUTINES, STEP_RE, split_sections  # noqa: E402
 
-ROUTINE_RE = re.compile(r"^\s*\**Routine:?\**:?\s*`?(?:[\w-]+:)?([a-z0-9-]+)`?", re.M)
+ROUTINE_RE = re.compile(r"^\s*\**Routine:?\**:?\s*(.+?)\s*$", re.M)
 TRACE_RE = re.compile(r"^\s*\**Trace:?\**:?\s*`?([0-9 ,→>END\-]+?)`?\s*$", re.M)
 
 
@@ -32,6 +32,23 @@ class StepMap:
     count: int = 0
     repeats: dict[int, tuple[int, int]] = field(default_factory=dict)  # last step -> (first step, MAX)
     jumps: dict[int, list[tuple[str, int | None]]] = field(default_factory=dict)  # step -> [(target, MAX)]
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def resolve_name(label: str) -> str | None:
+    """Folder name of the routine a 'Routine:' line names: folder name, 'plugin:name' or its '# Title'."""
+    label = label.strip("`* ").split(":")[-1].strip("`* ")
+    if (ROUTINES / label / "SKILL.md").is_file():
+        return label
+    wanted = _norm(label)
+    for skill in sorted(ROUTINES.glob("*/SKILL.md")):
+        title = re.search(r"^# (.+)$", skill.read_text(encoding="utf-8"), re.M)
+        if wanted in (_norm(skill.parent.name), _norm(title.group(1)) if title else None):
+            return skill.parent.name
+    return None
 
 
 def load_map(name: str) -> StepMap | None:
@@ -114,8 +131,8 @@ def report(text: str) -> tuple[str, bool] | None:
     markers = list(ROUTINE_RE.finditer(text))
     if not markers:
         return None
-    name = markers[-1].group(1)
-    step_map = load_map(name)
+    name = resolve_name(markers[-1].group(1))
+    step_map = load_map(name) if name else None
     if step_map is None or step_map.count == 0:
         return None
     run = text[markers[-1].end():]
