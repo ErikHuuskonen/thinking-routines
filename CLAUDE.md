@@ -1,38 +1,48 @@
 # CLAUDE.md: thinking-routines
 
-A collection of **thinking routines**: workflow-style methods collected from books and videos, rewritten so that
-Claude can execute them step by step. Every routine is an ordered list of questions, answered in order.
+A **routine bank**: thinking routines collected from books, videos and practice. A routine is an **algorithm only**:
+an ordered list of questions with explicit loops and branches. It holds no problem and no context. When a routine is
+run, the problem and its context come from the current conversation; the routine decides what to ask and in which order.
 
-## Where to look (cheapest first)
+The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routine is a slash command in any project.
 
-1. [`INDEX.md`](INDEX.md): one line per routine. Read this to choose a routine; do not open routine folders to browse.
-2. `routines/<name>/SKILL.md`: the routine itself (purpose, input, step map, output). Read only the chosen one.
-3. `routines/<name>/steps/*.md`: long instructions for single steps. Read only when the step map links to it, and only at that step.
-4. `routines/<name>/SOURCE.md`: source and interpretations. Not needed to run a routine.
+## Using the bank (in any project, plugin installed)
 
-## What to do
-
-- **Run a routine:** use the skill [`run-routine`](.claude/skills/run-routine/SKILL.md). It defines the step map syntax,
-  loops, branches and the run state file in `.runs/`.
-- **Add a routine from a book, video or notes:** use the skill [`add-routine`](.claude/skills/add-routine/SKILL.md).
-- **After any change under `routines/`:** run `python3 tools/build_index.py`, which rewrites `INDEX.md` and fails on
-  format errors. `python3 tools/build_index.py --check` only checks (also run in CI).
+| want | how |
+|---|---|
+| run a known routine | `/five-whys` (or `/thinking-routines:five-whys`), optionally followed by the problem |
+| get a suggestion for the current problem | ask "which routine fits this?" or `/thinking-routines:suggest-routine` |
+| run any routine by name | `/thinking-routines:run-routine <name>` |
+| add a routine | `/thinking-routines:add-routine <source>` (needs a local clone of this repo) |
 
 ## Layout
 
 | path | contents |
 |---|---|
-| `INDEX.md` | generated index; never edit by hand |
-| `routines/<name>/SKILL.md` | one routine; folder name = `name` in frontmatter (lowercase, hyphens) |
-| `routines/<name>/steps/NN-<slug>.md` | optional long instructions for step NN |
-| `routines/<name>/SOURCE.md` | source, interpretations |
+| `.claude-plugin/plugin.json`, `marketplace.json` | plugin manifest; this repo is also its own marketplace (`source: "./"`) |
+| `INDEX.md` | generated, one line per routine; what `suggest-routine` reads. Never edit by hand |
+| `skills/run-routine/` | engine: step map syntax, framing the problem from the conversation, loops, state |
+| `skills/suggest-routine/` | picks 1–3 routines from `INDEX.md` for the current problem |
+| `skills/add-routine/` | turns a source into a routine (algorithm only) |
+| `skills/<name>/SKILL.md` | one routine: frontmatter, run line, purpose, input, step map, output |
+| `skills/<name>/steps/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
+| `skills/<name>/SOURCE.md` | source and interpretations; not read when running |
 | `templates/` | templates for `SKILL.md`, step files and `SOURCE.md` |
-| `tools/build_index.py` | index generator and format checker (Python 3 standard library only) |
-| `.runs/` | state of runs in progress; gitignored, never committed |
+| `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine (`--check` only checks; runs in CI) |
+
+## Working in this repo
+
+- After any change under `skills/`: `python3 tools/build_index.py`, then `claude plugin validate .`.
+- Test the plugin from the clone without installing: `claude --plugin-dir .`.
+- A routine must never contain content from the conversation it came from (names, projects, data, findings).
+- Every routine has `disable-model-invocation: true` (runs only when asked; discovery goes through `suggest-routine`) and
+  `allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)` (may read the engine and its step files without a permission prompt).
+- Run state of long routines is written to `~/.claude/routine-runs/`, never into a repository.
 
 ## Rules
 
-- The repo is **public**. Routines are written in our own words; no long quotations from sources. No personal run data in git.
+- The repo is **public**. Routines are written in our own words; no long quotations from sources.
 - Routine files are in English. Reply to the user in their language.
 - Changes are committed directly to `main` (owner's decision, 14.12.2026). Commit messages: `routine: <name>` for a new
-  routine, `change: …` for anything else.
+  routine, `change: …` for anything else. Bump `version` in `.claude-plugin/plugin.json` with every push that changes
+  `skills/` (installed copies update only on a new version).

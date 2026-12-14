@@ -1,0 +1,11 @@
+{
+  "name": "thinking-routines",
+  "owner": { "name": "Erik Huuskonen" },
+  "plugins": [
+    {
+      "name": "thinking-routines",
+      "source": "./",
+      "description": "A bank of thinking routines: ordered question lists that Claude runs on the problem in the current conversation."
+    }
+  ]
+}

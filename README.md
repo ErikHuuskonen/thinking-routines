@@ -1,14 +1,27 @@
 # thinking-routines
 
-Thinking routines collected from books and videos and rewritten so that Claude can execute them step by step:
-every routine is an ordered list of questions, with explicit loops and branches.
+A bank of thinking routines for Claude Code. A routine is an algorithm only: an ordered list of questions with
+explicit loops and branches, collected from books, videos and practice. Run one in any conversation and Claude
+applies it to the problem you are discussing; the routine decides what to ask and in which order.
 
-- **Index:** [`INDEX.md`](INDEX.md), one line per routine
-- **Format:** each routine is `routines/<name>/SKILL.md` (a step map), with optional `steps/` files for long steps
-  and a `SOURCE.md`
-- **Instructions for Claude:** [`CLAUDE.md`](CLAUDE.md) and the skills in [`.claude/skills/`](.claude/skills/)
+## Install (once)
 
-Usage in Claude Code: open the repo and ask e.g. "run five-whys on this problem: …". Runs keep their state in
-`.runs/` (not committed), so long routines can be resumed.
+```
+claude plugin marketplace add ErikHuuskonen/thinking-routines
+claude plugin install thinking-routines@thinking-routines
+```
 
-Check the format and rebuild the index: `python3 tools/build_index.py`.
+Update after new routines are added:
+
+```
+claude plugin marketplace update thinking-routines
+claude plugin update thinking-routines@thinking-routines
+```
+
+## Use
+
+- `/five-whys` runs a routine on the current problem (also `/thinking-routines:five-whys`; add the problem after the command if you like)
+- "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
+- `/thinking-routines:add-routine <source>` adds a routine (from a local clone)
+
+Format and contribution rules: [`CLAUDE.md`](CLAUDE.md).

@@ -1,10 +1,16 @@
 ---
 name: five-whys
 description: Find the root cause of a concrete problem by asking "why?" repeatedly until you reach a cause you can act on. Use for incidents, recurring failures and process problems.
+argument-hint: "[problem, or empty to use the conversation]"
+disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
 tags: [root-cause, problem-solving]
 ---
 
 # Five Whys
+
+Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` on this problem: $ARGUMENTS
+(If no problem is given above, use the problem being discussed in the current conversation.)
 
 ## Purpose
 
@@ -18,7 +24,7 @@ recurring instead of patching the symptom.
 
 ## Input
 
-- One concrete problem that has happened: what, where, when.
+- The concrete problem that has happened: what, where, when.
 
 ## Steps
 
