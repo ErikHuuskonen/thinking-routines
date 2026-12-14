@@ -1,50 +1,50 @@
 # CLAUDE.md: thinking-routines
 
-Tämä repo on kokoelma **ajattelurutiineja**: workflow-tyylisiä menetelmiä, jotka on kerätty kirjoista ja videoista
-ja muutettu muotoon, jonka Claude osaa suorittaa vaihe vaiheelta. Jokainen rutiini on **järjestetty lista kysymyksiä**.
-Rutiinin suorittaminen tarkoittaa, että kysymyksiin vastataan täsmälleen annetussa järjestyksessä.
+This repo is a collection of **thinking routines**: workflow-style methods collected from books and videos
+and rewritten in a form Claude can execute step by step. Every routine is an **ordered list of questions**.
+Running a routine means answering those questions in exactly the given order.
 
-## Rakenne
+## Layout
 
-| polku | sisältö |
+| path | contents |
 |---|---|
-| `routines/<rutiinin-nimi>/CLAUDE.md` | yksi rutiini (vaiheet, lähde, lopputulos) |
-| `routines/README.md` | luettelo kaikista rutiineista |
-| `templates/ROUTINE_TEMPLATE.md` | pohja uudelle rutiinille |
+| `routines/<routine-name>/CLAUDE.md` | one routine (steps, source, output) |
+| `routines/README.md` | index of all routines |
+| `templates/ROUTINE_TEMPLATE.md` | template for a new routine |
 
-Kansion nimi on pienillä kirjaimilla ja väliviivoin, esim. `routines/five-whys/`.
+Folder names are lowercase with hyphens, e.g. `routines/five-whys/`.
 
-## Kun käyttäjä pyytää suorittamaan rutiinin
+## When the user asks to run a routine
 
-1. **Etsi rutiini** luettelosta `routines/README.md` ja lue sen `CLAUDE.md` kokonaan ennen ensimmäistä vastausta.
-   Jos pyyntö sopii useaan rutiiniin tai ei yhteenkään, kysy käyttäjältä.
-2. **Tarkista syöte.** Rutiinin kohta *Syöte* kertoo, mitä tarvitaan. Jos jotain puuttuu, kysy se ennen vaihetta 1.
-3. **Käy vaiheet läpi järjestyksessä.** Jokaiselle vaiheelle oma otsikko, jossa sama numero ja nimi kuin rutiinissa
-   (`### 1. …`). Vastaa vaiheen kysymykseen ja täytä sen *Valmis kun* -ehto ennen seuraavaan siirtymistä.
-   - Älä hyppää yli, älä yhdistä vaiheita äläkä vaihda järjestystä.
-   - Jos vaihe ei sovellu tilanteeseen, kirjoita otsikon alle `Ei sovellu:` ja perustelu yhdellä lauseella.
-   - Jos vaihe vaatii tietoa, joka on vain käyttäjällä, pysähdy ja kysy. Jatka vastauksen jälkeen samasta vaiheesta.
-   - Käytä aiempien vaiheiden vastauksia myöhemmissä vaiheissa; rutiinit rakentuvat edellisten vaiheiden päälle.
-4. **Kokoa lopputulos** rutiinin kohdan *Lopputulos* mukaan.
-5. Vastaa käyttäjän kielellä.
+1. **Find the routine** in `routines/README.md` and read its `CLAUDE.md` in full before the first answer.
+   If the request fits several routines or none, ask the user.
+2. **Check the input.** The routine's *Input* section says what is needed. If anything is missing, ask for it before step 1.
+3. **Go through the steps in order.** Give each step its own heading with the same number and name as in the routine
+   (`### 1. …`). Answer the step's question and meet its *Done when* condition before moving on.
+   - Do not skip, merge or reorder steps.
+   - If a step does not apply, write `Not applicable:` under its heading with a one-sentence reason.
+   - If a step needs information only the user has, stop and ask. Continue from the same step after the answer.
+   - Use answers from earlier steps in later ones; routines build on previous steps.
+4. **Assemble the result** as described in the routine's *Output* section.
+5. Reply in the user's language.
 
-Jos käyttäjä pyytää "interaktiivista" suoritusta, esitä yksi vaihe kerrallaan ja odota käyttäjän vastausta
-ennen seuraavaa vaihetta.
+If the user asks for an "interactive" run, present one step at a time and wait for the user's answer
+before the next step.
 
-## Kun käyttäjä tuo uuden lähteen (kirja, video, muistiinpanot)
+## When the user brings a new source (book, video, notes)
 
-1. Tunnista lähteestä menetelmä: mitä ongelmaa se ratkaisee ja missä järjestyksessä vaiheet tehdään.
-2. Kopioi `templates/ROUTINE_TEMPLATE.md` tiedostoksi `routines/<nimi>/CLAUDE.md` ja täytä se.
-3. Muotoile jokainen vaihe **yhdeksi kysymykseksi**, johon voi vastata. Lisää lyhyt ohje ja *Valmis kun* -ehto.
-   Jos lähteen vaihe sisältää useita kysymyksiä, jaa se useaksi vaiheeksi.
-4. Kirjaa lähde tarkasti: teos, tekijä, luku/sivu tai videon aikaleima.
-5. **Tekijänoikeus: repo on julkinen.** Kirjoita vaiheet omin sanoin. Älä kopioi lähteen tekstiä pitkinä lainauksina.
-   Lyhyt lainaus lähdeviitteen kanssa on sallittu.
-6. Merkitse kohtaan *Tulkinnat* ne kohdat, joissa muotoilu poikkeaa lähteestä tai täydentää sitä.
-7. Lisää rutiini luetteloon `routines/README.md`.
-8. Näytä valmis rutiini käyttäjälle ennen committia, jos lähde oli epäselvä tai tulkintoja oli paljon.
+1. Identify the method in the source: what problem it solves and in what order its steps are done.
+2. Copy `templates/ROUTINE_TEMPLATE.md` to `routines/<name>/CLAUDE.md` and fill it in.
+3. Phrase every step as **one answerable question**. Add a short instruction and a *Done when* condition.
+   If a step in the source contains several questions, split it into several steps.
+4. Record the source precisely: work, author, chapter/page or video timestamp.
+5. **Copyright: the repo is public.** Write the steps in your own words. Do not copy the source's text in long quotations.
+   A short quotation with a source reference is fine.
+6. List under *Interpretations* the places where the wording departs from or adds to the source.
+7. Add the routine to `routines/README.md`.
+8. Show the finished routine to the user before committing if the source was unclear or there were many interpretations.
 
 ## Git
 
-- Muutokset commitoidaan suoraan `main`-haaraan (omistajan päätös 14.12.2026).
-- Commit-viesti suomeksi, muoto `rutiini: <nimi>` uudelle rutiinille, `muutos: …` muulle.
+- Changes are committed directly to `main` (owner's decision, 14.12.2026).
+- Commit messages in English: `routine: <name>` for a new routine, `change: …` for anything else.

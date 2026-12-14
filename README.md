@@ -1,10 +1,10 @@
 # thinking-routines
 
-Ajattelurutiineja, jotka on kerätty kirjoista ja videoista ja muutettu muotoon, jonka Claude osaa suorittaa
-vaihe vaiheelta: jokainen rutiini on järjestetty lista kysymyksiä.
+Thinking routines collected from books and videos and rewritten in a form Claude can execute
+step by step: every routine is an ordered list of questions.
 
-- Rutiinit: [`routines/`](routines/README.md)
-- Uuden rutiinin pohja: [`templates/ROUTINE_TEMPLATE.md`](templates/ROUTINE_TEMPLATE.md)
-- Ohjeet Claudelle: [`CLAUDE.md`](CLAUDE.md)
+- Routines: [`routines/`](routines/README.md)
+- Template for a new routine: [`templates/ROUTINE_TEMPLATE.md`](templates/ROUTINE_TEMPLATE.md)
+- Instructions for Claude: [`CLAUDE.md`](CLAUDE.md)
 
-Käyttö Claude Codessa: avaa repo ja pyydä esim. "suorita rutiini <nimi> tälle ongelmalle: …".
+Usage in Claude Code: open the repo and ask e.g. "run the routine <name> on this problem: …".

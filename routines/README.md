@@ -1,5 +1,5 @@
-# Rutiinit
+# Routines
 
-| rutiini | tarkoitus | lähde |
+| routine | purpose | source |
 |---|---|---|
-| _(ei vielä rutiineja)_ | | |
+| _(no routines yet)_ | | |

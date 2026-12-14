@@ -1,48 +1,48 @@
-# Rutiini: <nimi>
+# Routine: <name>
 
-## Lähde
+## Source
 
-- Teos / video: <nimi>
-- Tekijä: <nimi>
-- Kohta: <luku, sivu tai aikaleima>
-- Linkki: <jos on>
+- Work / video: <title>
+- Author: <name>
+- Location: <chapter, page or timestamp>
+- Link: <if any>
 
-## Tarkoitus
+## Purpose
 
-<Mitä ongelmaa rutiini ratkaisee. 1–3 lausetta.>
+<What problem the routine solves. 1–3 sentences.>
 
-## Milloin käyttää
+## When to use
 
-- <tilanne>
+- <situation>
 
-## Milloin ei
+## When not to use
 
-- <tilanne, johon jokin muu rutiini sopii paremmin>
+- <situation where another routine fits better>
 
-## Syöte
+## Input
 
-- <mitä tarvitaan ennen vaihetta 1, esim. "ongelman kuvaus yhdellä lauseella">
+- <what is needed before step 1, e.g. "the problem described in one sentence">
 
-## Vaiheet
+## Steps
 
-Suorita vaiheet järjestyksessä. Älä siirry seuraavaan ennen kuin *Valmis kun* täyttyy.
+Run the steps in order. Do not move to the next step until *Done when* is met.
 
-### 1. <vaiheen nimi>
+### 1. <step name>
 
-- **Kysymys:** <yksi kysymys, johon vastataan>
-- **Ohje:** <miten vastataan, mitä huomioida>
-- **Valmis kun:** <tarkistettava ehto>
+- **Question:** <one question to answer>
+- **Instruction:** <how to answer, what to watch for>
+- **Done when:** <checkable condition>
 
-### 2. <vaiheen nimi>
+### 2. <step name>
 
-- **Kysymys:** …
-- **Ohje:** …
-- **Valmis kun:** …
+- **Question:** …
+- **Instruction:** …
+- **Done when:** …
 
-## Lopputulos
+## Output
 
-<Missä muodossa tulos annetaan: esim. taulukko, päätös + perustelu, toimenpidelista.>
+<The form of the result: e.g. a table, a decision + rationale, an action list.>
 
-## Tulkinnat
+## Interpretations
 
-- <kohdat, joissa muotoilu poikkeaa lähteestä tai täydentää sitä>
+- <places where the wording departs from or adds to the source>
