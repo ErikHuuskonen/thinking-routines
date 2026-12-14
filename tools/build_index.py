@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ROUTINES = ROOT / "skills"
-ENGINE_SKILLS = {"run-routine", "suggest-routine", "add-routine"}
+ENGINE_SKILLS = {"run-routine", "suggest-routine"}
+ALLOWED_TOOLS = "Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)"
 RUN_LINE = "Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` on this problem: $ARGUMENTS"
 INDEX = ROOT / "INDEX.md"
 
@@ -177,8 +178,8 @@ def load(folder: Path) -> Routine:
         routine.error(f"description is {len(description)} characters; max {MAX_DESCRIPTION}")
     if routine.meta.get("disable-model-invocation") != "true":
         routine.error("frontmatter must set disable-model-invocation: true (routines run only on request)")
-    if routine.meta.get("allowed-tools") != "Read(/${CLAUDE_PLUGIN_ROOT}/**)":
-        routine.error("frontmatter must set allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**) (lets the routine read the engine)")
+    if routine.meta.get("allowed-tools") != ALLOWED_TOOLS:
+        routine.error(f"frontmatter must set allowed-tools: {ALLOWED_TOOLS} (as in templates/SKILL_TEMPLATE.md)")
     if RUN_LINE not in skill.read_text(encoding="utf-8"):
         routine.error("the run line from templates/SKILL_TEMPLATE.md is missing under the title")
     for section in REQUIRED_SECTIONS:

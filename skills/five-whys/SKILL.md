@@ -3,7 +3,7 @@ name: five-whys
 description: Find the root cause of a concrete problem by asking "why?" repeatedly until you reach a cause you can act on. Use for incidents, recurring failures and process problems.
 argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
 tags: [root-cause, problem-solving]
 ---
 

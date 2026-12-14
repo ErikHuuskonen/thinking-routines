@@ -22,6 +22,8 @@ claude plugin update thinking-routines@thinking-routines
 
 - `/five-whys` runs a routine on the current problem (also `/thinking-routines:five-whys`; add the problem after the command if you like)
 - "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
-- `/thinking-routines:add-routine <source>` adds a routine (from a local clone)
+- `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone)
+
+Theory: [`docs/THEORY.md`](docs/THEORY.md).
 
 Format and contribution rules: [`CLAUDE.md`](CLAUDE.md).

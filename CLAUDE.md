@@ -13,7 +13,7 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | run a known routine | `/five-whys` (or `/thinking-routines:five-whys`), optionally followed by the problem |
 | get a suggestion for the current problem | ask "which routine fits this?" or `/thinking-routines:suggest-routine` |
 | run any routine by name | `/thinking-routines:run-routine <name>` |
-| add a routine | `/thinking-routines:add-routine <source>` (needs a local clone of this repo) |
+| add a routine | `/add-routine <material>` (the user must give the material; needs a local clone of this repo) |
 
 ## Layout
 
@@ -23,21 +23,24 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `INDEX.md` | generated, one line per routine; what `suggest-routine` reads. Never edit by hand |
 | `skills/run-routine/` | engine: step map syntax, framing the problem from the conversation, loops, state |
 | `skills/suggest-routine/` | picks 1–3 routines from `INDEX.md` for the current problem |
-| `skills/add-routine/` | turns a source into a routine (algorithm only) |
+| `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`) |
 | `skills/<name>/SKILL.md` | one routine: frontmatter, run line, purpose, input, step map, output |
 | `skills/<name>/steps/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
 | `skills/<name>/SOURCE.md` | source and interpretations; not read when running |
+| `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
 | `templates/` | templates for `SKILL.md`, step files and `SOURCE.md` |
 | `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine (`--check` only checks; runs in CI) |
 
 ## Working in this repo
 
 - After any change under `skills/`: `python3 tools/build_index.py`, then `claude plugin validate .`.
-- Test the plugin from the clone without installing: `claude --plugin-dir .`.
+- Test the plugin without installing: `claude --plugin-dir <a copy of the repo>`. Claude Code blocks edits inside a
+  loaded plugin folder, so do not load the plugin from the clone you are editing (e.g. when running `/add-routine`).
 - A routine must never contain content from the conversation it came from (names, projects, data, findings).
 - Every routine has `disable-model-invocation: true` (runs only when asked; discovery goes through `suggest-routine`) and
-  `allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)` (may read the engine and its step files without a permission prompt).
-- Run state of long routines is written to `~/.claude/routine-runs/`, never into a repository.
+  the `allowed-tools` line of the template: it may read the engine and its step files, and write its run state, without
+  a permission prompt. State lives in `~/.thinking-routines/runs/` because Claude Code protects `~/.claude/` from such writes.
+- Run state of long routines is written to `~/.thinking-routines/runs/`, never into a repository.
 
 ## Rules
 

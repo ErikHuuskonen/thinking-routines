@@ -2,7 +2,7 @@
 name: run-routine
 description: Run a thinking routine from the routine bank on the problem in the current conversation, step by step, with loops, branches and resumable state. Use when the user asks to run, apply or continue a named routine.
 argument-hint: <routine-name> [problem, or empty to use the conversation]
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
 ---
 
 # Run a routine
@@ -70,7 +70,7 @@ Rules for every step:
 ## 4. State (long runs only)
 
 Keep state in the conversation for short runs. Write a state file when the routine has a `REPEAT`, more than 8 steps,
-or the user asks to pause: `~/.claude/routine-runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository.
+or the user asks to pause: `~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository.
 Update it after each step, before the next one.
 
 ```

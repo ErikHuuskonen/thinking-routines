@@ -1,46 +1,67 @@
 ---
 name: add-routine
-description: Add a thinking routine to the routine bank from a book, video, notes, or a way of working used in this conversation. Stores only the questions and their order, never the problem or context. Use when the user asks to add, save or edit a routine.
-argument-hint: [source or description of the method]
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
+description: Turn the thinking method in material the user gives (book, essay, paper, video or podcast transcript, notes, conversation) into a new executable routine in this bank.
+argument-hint: "<the material, a file path, or 'this conversation'>"
+disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+tags: [meta, proceduralization, routine-design]
 ---
 
-# Add a routine
+# Add a routine (proceduralize a thinking method)
 
-Arguments: $ARGUMENTS
+Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` on this problem: $ARGUMENTS
+(If no problem is given above, use the problem being discussed in the current conversation.)
 
-The bank is `${CLAUDE_SKILL_DIR}/..` (one folder per routine) in the repository `ErikHuuskonen/thinking-routines`.
-Edit a local clone of that repository, not the installed plugin copy. If no clone is available, ask the user where it is.
+Here "the problem" is **the material**: the routine turns the way of thinking described in it into an ordered
+question list (a cognitive protocol) that a language model can apply to new problems. Theory: `docs/THEORY.md`.
 
-## The rule: algorithm only
+## Purpose
 
-A routine stores **only questions and their order** (with loops and branches). It must work for any problem of its
-kind. Nothing from the conversation the method was found in goes into the routine: no names, projects, files, data,
-findings or examples from that conversation. Write examples, if any, as new generic ones.
+Make a thinking method explicit, reusable and executable: find the method in the material, decompose it into the
+moves an expert makes, give each move one triggering question, add the control flow, test transfer to unrelated
+problems, and store the result as a routine. The routine keeps the method and drops the material's content.
+
+## When not to use
+
+- No material has been given: ask for it first; never build a routine from memory of a source.
+- The material holds facts, opinions or a story but no way of thinking that could be repeated.
+- The method already exists in the bank: edit that routine instead.
+
+## Input
+
+- **The material** (required, given by the user): text, transcript, notes, a file, or "this conversation".
+  A title or a link alone is not enough unless its full text can be read here.
+- Optional: which method in the material, if there are several; the intended use; a name.
 
 ## Steps
 
-1. **Find the method.** From the material (or the way of working used in this conversation), state in one sentence
-   what kind of problem the method solves, then list its steps in order. Note loops ("repeat until …") and
-   branches ("if …, skip to …").
-2. **Strip the context.** Rewrite every step so it refers to "the problem", "the options", "the cause" etc., not to
-   anything specific. Check: would the step make sense for a stranger's problem of the same kind?
-3. **Name it.** Short, lowercase, hyphens: `skills/<name>/`. Check `INDEX.md` for a routine with the same method;
-   if one exists, propose editing it instead. Avoid names of common commands.
-4. **Write `SKILL.md`** from `templates/SKILL_TEMPLATE.md`.
-   - `description`: *when to use it*, one or two sentences, max ~200 characters. It is what `INDEX.md` and
-     `suggest-routine` see.
-   - Keep `disable-model-invocation: true`, `allowed-tools` and the run line under the title exactly as in the template.
-   - Each step is **one answerable question**. If a source step holds several questions, split it.
-   - Add `Done when:` to every step whose end is not obvious.
-   - Loops and branches only with `REPEAT … UNTIL … (MAX k)` and `IF … GOTO N|END` (syntax in
-     `skills/run-routine/SKILL.md` §3). Every `REPEAT` and every backward `GOTO` needs a `MAX`.
-   - A step is its line plus at most two sub-lines. Longer instructions go to `steps/NN-<slug>.md`
-     (from `templates/STEP_TEMPLATE.md`), linked with `→`.
-5. **Write `SOURCE.md`** from `templates/SOURCE_TEMPLATE.md`: work, author, chapter/page or timestamp, link,
-   *Interpretations*. For a method from a conversation, the source is "own practice" plus the date; no conversation content.
-6. **Copyright:** the repo is public. Write in your own words; at most a short quotation with a reference.
-7. **Check and index:** `python3 tools/build_index.py`. Fix every error it reports.
-8. **Review:** show the routine to the user before committing if the source was unclear or there are several interpretations.
-9. **Commit** to `main` as `routine: <name>`, bump `version` in `.claude-plugin/plugin.json` (minor for a new routine),
-   push. Tell the user to run `claude plugin marketplace update thinking-routines` and `claude plugin update thinking-routines@thinking-routines`.
+1. What is the material, and where exactly does the method appear in it?           → steps/01-material.md
+   Done when: the method's passages are readable here and the source is recorded (work, author, location).
+2. What thinking method does it teach, as one sentence "to <goal>, <what the thinker does>"?
+   IF the material holds no repeatable method GOTO END
+3. Does the bank already contain this method? (read `INDEX.md`)
+   IF an existing routine covers it GOTO END
+4. For what kind of problem is the method meant, and when does it not fit?
+   Done when: one "use when" sentence and at least one "not when" case, both free of the material's specifics.
+5. Which moves does an expert make, in order, including those the material leaves implicit? → steps/05-moves.md
+   Done when: every move is marked explicit (with its location) or inferred (with the reason).
+6. Which single question triggers each move?                                       → steps/06-questions.md
+   Done when: one answerable question per move, naming nothing from the material.
+7. Where does the method repeat or branch, and what ends each loop?                → steps/07-control-flow.md
+8. How can one tell that each step is done?
+   Done when: every step whose end is not obvious has an observable `Done when:`.
+9. What should the routine produce at the end?
+   Done when: the output is a concrete form (table, decision + reasons, list) that uses the step answers.
+10. Does the draft work on two unrelated problems of the kind from step 4?         → steps/10-transfer.md
+    IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)
+11. Is the draft faithful to the method yet free of the material's wording, examples and context?
+    IF not GOTO 6 (MAX 1)
+12. Write the routine files, check them and add them to the bank.                  → steps/12-write.md
+    Done when: `python3 tools/build_index.py` reports 0 errors.
+
+## Output
+
+- **Ended at step 2:** why the material has no repeatable method, and what material would.
+- **Ended at step 3:** the existing routine, and a proposed edit if the material adds something.
+- **Otherwise:** the new routine's path and slash command; a table *source move → step → explicit/inferred*;
+  the transfer-test findings; the interpretations recorded in `SOURCE.md`; and the update commands from step 12.

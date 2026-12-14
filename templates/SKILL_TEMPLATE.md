@@ -3,7 +3,7 @@ name: <name, same as the folder>
 description: <When to use this routine, in one or two sentences (max ~200 characters). Shown in INDEX.md.>
 argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
 tags: [<tag>, <tag>]
 mode: <optional: interactive>
 ---

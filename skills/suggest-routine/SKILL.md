@@ -2,7 +2,7 @@
 name: suggest-routine
 description: Suggest which thinking routine from the routine bank fits the problem in the current conversation, then run the chosen one. Use when the user asks which routine, method or way of thinking to apply here.
 argument-hint: "[problem, or empty to use the conversation]"
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
 ---
 
 # Suggest a routine
