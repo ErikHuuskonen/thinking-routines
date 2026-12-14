@@ -24,8 +24,13 @@ claude plugin update thinking-routines@thinking-routines
 - "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
 - `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone)
 
-After every run the plugin checks that all steps were executed in an order the routine allows and shows
-`✓ five-whys: 5/5 steps, path valid` or a warning naming the skipped steps.
+**Memory.** Every run builds on a local memory of the project (git repository) or, outside a project, of the
+conversation, and adds to it: the current framing, terms and facts, assumptions and their status, open questions for
+you, your answers, next steps, and each run's answers in brief. A second run therefore starts where the first ended.
+The memory is created by the first run and lives in `~/.thinking-routines/memory/`, never in a repository.
+
+After every run the plugin checks that all steps were executed in an order the routine allows and that the memory
+grew, and shows `✓ five-whys: 5/5 steps, path valid · memory 4 → 11` or a warning.
 
 Theory: [`docs/THEORY.md`](docs/THEORY.md).
 

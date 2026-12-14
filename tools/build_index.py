@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROUTINES = ROOT / "skills"
 ENGINE_SKILLS = {"run-routine", "suggest-routine"}
-ALLOWED_TOOLS = "Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)"
+ALLOWED_TOOLS = ('Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), '
+                 'Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)')
 RUN_RULES = ROOT / "templates" / "RUN_RULES.md"
 RULES_START = "<!-- run-rules: generated from templates/RUN_RULES.md by tools/build_index.py; do not edit here -->"
 RULES_END = "<!-- /run-rules -->"

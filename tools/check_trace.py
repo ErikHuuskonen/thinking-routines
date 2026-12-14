@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_index import IF_RE, REPEAT_RE, ROUTINES, STEP_RE, split_sections  # noqa: E402
+from memory import NO_MEMORY, count_state, memory_path  # noqa: E402
 
 ROUTINE_RE = re.compile(r"^\s*\**Routine:?\**:?\s*(.+?)\s*$", re.M)
 TRACE_RE = re.compile(r"^\s*\**Trace:?\**:?\s*`?([0-9 ,→>END\-]+?)`?\s*$", re.M)
@@ -177,6 +178,19 @@ def transcript_text(path: Path, last_turn_only: bool) -> str:
     return "\n".join(chunks)
 
 
+def memory_note(cwd: Path, session_id: str) -> str:
+    """How the memory changed during the run: state items at load (from the .loaded marker) and now."""
+    path, _ = memory_path(cwd, session_id)
+    marker = path.with_suffix(".loaded")
+    if not path.is_file() or not marker.is_file():
+        return "⚠ memory was not loaded"
+    before = int(marker.read_text(encoding="utf-8").strip() or 0)
+    after = count_state(path.read_text(encoding="utf-8"))
+    if after > before:
+        return f"memory {before} → {after}"
+    return f"⚠ memory did not grow ({before} → {after}): saved? or nothing new from this routine"
+
+
 def hook() -> None:
     """Stop hook: report only if the turn that just ended worked on a routine."""
     try:
@@ -187,7 +201,12 @@ def hook() -> None:
             return
         verdict = report(transcript_text(path, last_turn_only=False))
         if verdict:
-            print(json.dumps({"systemMessage": verdict[0]}))
+            message = verdict[0]
+            marker = ROUTINE_RE.findall(last_turn)
+            name = resolve_name(marker[-1]) if marker else None
+            if TRACE_RE.search(last_turn) and name not in NO_MEMORY:
+                message += " · " + memory_note(Path(payload.get("cwd") or "."), payload.get("session_id", ""))
+            print(json.dumps({"systemMessage": message}))
     except Exception:  # never break the user's session
         return
 

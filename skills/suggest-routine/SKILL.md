@@ -2,7 +2,7 @@
 name: suggest-routine
 description: Suggest which routine from the thinking-routines bank fits the problem in the current conversation, then run the chosen one. Use when the user asks which routine (from the bank) fits or should be used.
 argument-hint: "[problem, or empty to use the conversation]"
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)
 ---
 
 # Suggest a routine
@@ -16,4 +16,5 @@ Arguments: $ARGUMENTS
    steps and loops. If none fits, say so and suggest adding one with the `add-routine` skill.
 4. **Ask which to run** (or whether to run the best fit). Do not start before the user chooses, unless the user
    asked you to pick and run.
-5. **Run it** with the `run-routine` skill, using the framed problem.
+5. **Run it** by invoking the `run-routine` skill (not by reading its file), so that the run loads its memory.
+   Suggesting a routine never creates or changes the memory.

@@ -3,7 +3,7 @@ name: five-whys
 description: Find the root cause of a concrete problem by asking "why?" repeatedly until you reach a cause you can act on. Use for incidents, recurring failures and process problems.
 argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)
 tags: [root-cause, problem-solving]
 ---
 
@@ -15,7 +15,13 @@ tags: [root-cause, problem-solving]
 Problem given with the command: $ARGUMENTS
 (If none is given, use the problem being discussed in the current conversation. Ask only if it is missing or ambiguous.)
 
-- Start with `Routine: <name>` (the `name:` of this file's frontmatter, e.g. `Routine: five-whys`), then `Problem: <one sentence>`, then the `## Input` items, taken from the conversation.
+Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` §4):
+!`python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load "${CLAUDE_SKILL_DIR}" "${CLAUDE_SESSION_ID}"`
+
+- Start with `Routine: <name>` (the `name:` of this file's frontmatter, e.g. `Routine: five-whys`), then `Problem: <one sentence>`,
+  then `Builds on: <the memory's current frame and the items you will use, by ID; or "empty memory">`, then the `## Input` items.
+- Work from the memory's current frame and items, and from the conversation since. Where the memory's log holds an
+  earlier answer of this routine to the same step, build on it or contest it; do not repeat it.
 - Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.
   If a step does not apply, write `Not applicable:` and one reason.
 - `→ step-guides/…`: read that file in this routine's folder (`${CLAUDE_SKILL_DIR}`) when you reach the step, not before.
@@ -23,9 +29,11 @@ Problem given with the command: $ARGUMENTS
 - `REPEAT a-b UNTIL c (MAX k)`: after step b, if c is false and fewer than k rounds are done, go back to step a.
 - `IF c GOTO N` / `IF c GOTO END`: after the step, if c holds, jump. A backward jump has `(MAX k)`: take it at most k times.
 - Ask the user only for what only they know; get anything else yourself (files, commands, the conversation).
-- Finish with the `## Output`, then as the very last line `Trace: <step numbers in executed order, one per round> END`.
-- If your turn ends before the routine is finished (you ask the user, or the user pauses) and the routine has more
-  than 8 steps, first save the state file described in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` §4.
+- After the last step, update the memory file (run-routine §4): new state items, and a `### Run` section with every
+  step's answer in 1–3 lines. Then write the `## Output`, and as the very last line
+  `Trace: <step numbers in executed order, one per round> END`.
+- If your turn ends before the routine is finished (you ask the user, or the user pauses), first write the answers
+  so far to the memory's `### Run` section, marked `(in progress)`.
 <!-- /run-rules -->
 
 ## Purpose

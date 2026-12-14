@@ -30,6 +30,7 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
 | `templates/` | templates for `SKILL.md`, step files and `SOURCE.md`; `RUN_RULES.md` is the run-rules block copied into every routine (edit it there, then run `build_index.py`) |
 | `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine incl. the move map (`--check` only checks; runs in CI) |
+| `tools/memory.py` | finds, creates and shows a run's memory (called from every routine's run-rules block) |
 | `tools/check_trace.py` | checks a run's `Trace:` line against the step map; also `python3 tools/check_trace.py <file>` |
 | `hooks/hooks.json` | Stop hook: after a turn that worked on a routine, shows `✓ name: n/n steps, path valid` or `⚠ …` |
 | `tests/` | unit tests for the tools (`python3 -m unittest discover -s tests`; runs in CI) |
@@ -42,14 +43,17 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 - A routine must never contain content from the conversation it came from (names, projects, data, findings).
 - Every routine has `disable-model-invocation: true` (runs only when asked; discovery goes through `suggest-routine`) and
   the `allowed-tools` line of the template: it may read the engine and its step files, and write its run state, without
-  a permission prompt. State lives in `~/.thinking-routines/runs/` because Claude Code protects `~/.claude/` from such writes.
-- Run state of long routines is written to `~/.thinking-routines/runs/`, never into a repository.
+  a permission prompt. Memory lives in `~/.thinking-routines/memory/` because Claude Code protects `~/.claude/` from such writes.
+- **Memory** (`tools/memory.py`, run-routine §4): running a routine loads or creates one local memory per project (git
+  repository) or, outside a project, per conversation; the run builds on it and adds to it. Never in a repository;
+  adding or suggesting a routine never creates it.
 
 ## Run verification
 
 The engine writes `Routine: <name>` before step 1, a `### N.` heading per answer, and `Trace: 1 2 2 3 … END` last.
 The Stop hook checks that the trace is a path the step map allows (no skipped or reordered steps, loops within `MAX`)
-and that every traced step has an answer heading. It checks the path, not the quality of the answers.
+and that every traced step has an answer heading. After a finished run it also compares the memory's state items with
+the number at load (`memory 4 → 11`, or `⚠ memory did not grow`). It checks the path and growth, not the quality of the answers.
 
 ## Rules
 

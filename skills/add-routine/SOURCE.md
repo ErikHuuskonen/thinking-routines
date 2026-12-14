@@ -34,3 +34,6 @@ One row per step of the step map: which move of the source the step performs.
 - Step 10 tests transfer to unrelated problems (Perkins & Salomon 1992); a routine that only fits its source's
   examples has not been proceduralized.
 - The format as a whole follows Project Zero's notion of thinking routines (Ritchhart, Church & Morrison 2011).
+- Step 9 and the second-run test in step 10 come from this bank's memory design (run-routine §4), inspired by
+  structured analytic techniques (Heuer & Pherson), whose products change the analysis that follows: a routine
+  must leave new frame, context, assumptions, questions or next steps, and a second run must add to the first.

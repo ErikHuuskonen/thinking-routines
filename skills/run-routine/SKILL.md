@@ -2,7 +2,7 @@
 name: run-routine
 description: Run or resume a routine from the thinking-routines bank by its name. Use only when the user names a routine of the bank (or says "the routine") and asks to run or continue it.
 argument-hint: <routine-name> [problem, or empty to use the conversation]
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)
 ---
 
 # Run a routine
@@ -17,16 +17,22 @@ Arguments: $ARGUMENTS
 
 ## 1. Choose the routine
 
-- A routine invoked directly (e.g. `/five-whys`) carries the essential rules in its own `## How to run` block
-  (generated from `templates/RUN_RULES.md`); this file is then needed only for its §4 state file.
+- A routine invoked directly (e.g. `/five-whys`) carries the essential rules and its memory in its own
+  `## How to run` block (generated from `templates/RUN_RULES.md`); this file is then needed only for §4.
 - Otherwise the first argument is the routine name: read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
   If the name is missing or unknown, read the index and use the `suggest-routine` skill instead.
 - Read the routine's `SKILL.md` in full. Do **not** read its `step-guides/` files or `SOURCE.md` yet.
+  Its `## How to run` block applies; its `!` line is not executed when read, so use the memory loaded below.
+- Memory of this project or conversation (§4), loaded for this run; logs of earlier runs show as headers only,
+  so read the memory file's `### Run … · <name>` sections before step 1 if any exist:
+
+!`python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load - "${CLAUDE_SESSION_ID}"`
 
 ## 2. Frame the problem from the conversation
 
 - The problem is the text after the routine name, if any; otherwise the problem being discussed in this conversation.
-- Before step 1, write `Routine: <name>` on its own line, then `Problem: <the problem in one sentence>`, followed by
+- Before step 1, write `Routine: <name>` on its own line, then `Problem: <the problem in one sentence>`, then
+  `Builds on: <the memory's current frame and the items you will use, by ID; or "empty memory">`, followed by
   the items the routine's `## Input` asks for, each taken from the conversation.
 - Ask the user only if the conversation does not contain the problem or a required input, or if it holds several
   candidate problems. Otherwise state your framing and proceed; the user can correct it.
@@ -68,30 +74,39 @@ Rules for every step:
 - **Interactive mode** (the user asks for it, or the routine's frontmatter says `mode: interactive`): show one step,
   wait for the user's answer, then continue.
 
-## 4. State (long runs only)
+## 4. Memory
 
-The conversation holds the state while the run continues. Write the state file only when your turn ends before the
-routine is finished (you ask the user something, or the user pauses) and the routine has more than 8 steps:
-`~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository. Rewrite it each time
-the turn ends mid-run; a run finished in one turn needs no state file.
+Every run reads and grows one memory: a local Markdown file per project (the git repository the session works in) or,
+outside a project, per conversation. `tools/memory.py load` finds or creates it, shows it before step 1 and names its
+path; it lives under `~/.thinking-routines/memory/`, never in a repository. Only running a routine creates it.
 
 ```
-# Run: <name>
-started: <YYYY-MM-DD HH:MM>
-problem: <the framed problem, one line>
-current: <step number, or END>
-rounds: <step: count, …>
-
-## Answers
-1. <answer in at most 2 sentences>
-2.1 <round 1>
+## Frame         - [F2] the current framing of the problem (- [F1] … (superseded by F2))
+## Context       - [C1] term, distinction or fact, with what it means here
+## Assumptions   - [A1] assumption · supported | unsupported | unknown
+## Questions     - [Q1] open question only the user can answer, most decisive first
+## Answered      - [Q1] question → the user's answer
+## Next          - [N1] next action or next routine
+## Runs
+### Run 3 · <routine> · <YYYY-MM-DD> · <problem in one line>
+- [3.1] the answer to step 1 in 1-3 lines   (repeats: [3.2r2])
 ```
 
-To resume ("continue the routine"): read the newest unfinished state file and the routine's `SKILL.md`, continue from `current`.
+- **Before step 1:** write `Builds on:` from the state. Move questions the user has answered in the conversation
+  since the last run to `## Answered`. Start from the current frame.
+- **During the run:** use the items by ID. Where this routine answered the same step in an earlier run, build on that
+  answer or contest it; do not repeat it.
+- **After the last step:** edit the file. Add only what is new: a new frame (mark the old one superseded), new
+  context, assumptions with their status (change a status when the run tested it), new questions, next steps. Append
+  `### Run <n>` with every executed step's answer condensed to 1–3 lines. IDs continue from the highest; never
+  delete or renumber. The Stop hook compares the number of state items with the number at load.
+- **Turn ends mid-run** (you ask the user, or the user pauses): first write the answers so far as
+  `### Run <n> … (in progress)`. To resume ("continue the routine"), read that section and continue after its
+  last step; remove `(in progress)` when finished.
 
 ## 5. Finish
 
-Produce the result exactly as the routine's `## Output` describes. If a state file exists, set `current: END`.
+Update the memory (§4), then produce the result exactly as the routine's `## Output` describes.
 
 Then write the **trace** as the very last line: the step numbers in the order they were executed, one entry per
 round, then `END`, e.g. `Trace: 1 2 2 2 3 4 5 END`. Write it from what you actually did, not from the step map.
