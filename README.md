@@ -27,3 +27,7 @@ claude plugin update thinking-routines@thinking-routines
 Theory: [`docs/THEORY.md`](docs/THEORY.md).
 
 Format and contribution rules: [`CLAUDE.md`](CLAUDE.md).
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The methods belong to their authors; the routines are our own wording, with sources in each `SOURCE.md`.
