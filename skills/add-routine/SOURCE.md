@@ -5,6 +5,25 @@
 - Location: —
 - Link: `docs/THEORY.md`
 
+## Move map
+
+One row per step of the step map: which move of the source the step performs.
+
+| step | move | location in source | explicit / inferred |
+|---|---|---|---|
+| 1 | secure the material and record its source | — | inferred: repository rule (no routine from memory) |
+| 2 | state the method in one sentence | proceduralization (Anderson 1982) | explicit |
+| 3 | check the bank for the same method | — | inferred: repository practice |
+| 4 | define the kind of problem and the limits | conditions of application | inferred |
+| 5 | decompose into moves, explicit and implicit | cognitive task analysis (Crandall, Klein & Hoffman 2006) | explicit |
+| 6 | give each move one triggering question | guided inquiry, Socratic questioning (Paul & Elder) | explicit |
+| 7 | make loops and branches explicit and bounded | scripts (Schank & Abelson 1977) | explicit |
+| 8 | add completion criteria | scaffolding (Wood, Bruner & Ross 1976) | explicit |
+| 9 | define the output | making thinking visible (Ritchhart et al. 2011) | explicit |
+| 10 | test transfer on two unrelated problems | transfer (Perkins & Salomon 1992) | explicit |
+| 11 | check fidelity and own wording | — | inferred: repository rule (public repo) |
+| 12 | write, check and add the files | — | inferred: repository practice |
+
 ## Interpretations
 
 - Steps 1–2 and 5 apply proceduralization (Anderson 1982) and a light cognitive task analysis (Crandall, Klein &

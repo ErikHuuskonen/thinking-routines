@@ -35,7 +35,7 @@ problems, and store the result as a routine. The routine keeps the method and dr
 
 ## Steps
 
-1. What is the material, and where exactly does the method appear in it?           → steps/01-material.md
+1. What is the material, and where exactly does the method appear in it?           → step-guides/01-material.md
    Done when: the method's passages are readable here and the source is recorded (work, author, location).
 2. What thinking method does it teach, as one sentence "to <goal>, <what the thinker does>"?
    IF the material holds no repeatable method GOTO END
@@ -43,20 +43,20 @@ problems, and store the result as a routine. The routine keeps the method and dr
    IF an existing routine covers it GOTO END
 4. For what kind of problem is the method meant, and when does it not fit?
    Done when: one "use when" sentence and at least one "not when" case, both free of the material's specifics.
-5. Which moves does an expert make, in order, including those the material leaves implicit? → steps/05-moves.md
+5. Which moves does an expert make, in order, including those the material leaves implicit? → step-guides/05-moves.md
    Done when: every move is marked explicit (with its location) or inferred (with the reason).
-6. Which single question triggers each move?                                       → steps/06-questions.md
+6. Which single question triggers each move?                                       → step-guides/06-questions.md
    Done when: one answerable question per move, naming nothing from the material.
-7. Where does the method repeat or branch, and what ends each loop?                → steps/07-control-flow.md
+7. Where does the method repeat or branch, and what ends each loop?                → step-guides/07-control-flow.md
 8. How can one tell that each step is done?
    Done when: every step whose end is not obvious has an observable `Done when:`.
 9. What should the routine produce at the end?
    Done when: the output is a concrete form (table, decision + reasons, list) that uses the step answers.
-10. Does the draft work on two unrelated problems of the kind from step 4?         → steps/10-transfer.md
+10. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/10-transfer.md
     IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)
 11. Is the draft faithful to the method yet free of the material's wording, examples and context?
     IF not GOTO 6 (MAX 1)
-12. Write the routine files, check them and add them to the bank.                  → steps/12-write.md
+12. Write the routine files, check them and add them to the bank.                  → step-guides/12-write.md
     Done when: `python3 tools/build_index.py` reports 0 errors.
 
 ## Output

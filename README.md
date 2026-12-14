@@ -24,6 +24,9 @@ claude plugin update thinking-routines@thinking-routines
 - "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
 - `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone)
 
+After every run the plugin checks that all steps were executed in an order the routine allows and shows
+`✓ five-whys: 5/5 steps, path valid` or a warning naming the skipped steps.
+
 Theory: [`docs/THEORY.md`](docs/THEORY.md).
 
 Format and contribution rules: [`CLAUDE.md`](CLAUDE.md).

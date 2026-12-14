@@ -16,10 +16,11 @@ If no clone is in reach, ask the user for its path, or offer to clone it.
    - `description` = the "use when" from step 4, max ~200 characters;
    - `## Purpose` from step 2, `## When not to use` from step 4, `## Input` = what must be known about the problem,
      `## Steps` from steps 6–8, `## Output` from step 9;
-   - a step is its line plus at most two sub-lines; longer guidance goes to `steps/NN-<slug>.md`
+   - a step is its line plus at most two sub-lines; longer guidance goes to `step-guides/NN-<slug>.md`
      (from `templates/STEP_TEMPLATE.md`), linked with `→`.
-3. `skills/<name>/SOURCE.md` from `templates/SOURCE_TEMPLATE.md`: the source from step 1, and under
-   *Interpretations* every inferred move (step 5) and every change made in steps 10–11.
+3. `skills/<name>/SOURCE.md` from `templates/SOURCE_TEMPLATE.md`: the source from step 1; the **move map** with
+   exactly one row per step of the final step map (step 5's moves, marked explicit with location or inferred with
+   reason); and under *Interpretations* every change made in steps 10–11. The checker fails if a step has no row.
 4. **Copyright:** the repo is public. Own words only; at most a short quotation with its location.
 
 ## Check and publish

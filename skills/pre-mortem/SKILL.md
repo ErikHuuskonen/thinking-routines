@@ -36,7 +36,7 @@ and explaining it after the fact, finds more and more candid causes than asking 
    Done when: the failure is described in the past tense as an observed outcome, not as a risk.
 3. From which distinct viewpoints could the failure be explained?
    Done when: at least three viewpoints that would see the plan differently (roles, affected parties, a sceptic).
-4. Looking back from each viewpoint, separately, why did the plan fail?        → steps/04-explain-failure.md
+4. Looking back from each viewpoint, separately, why did the plan fail?        → step-guides/04-explain-failure.md
    Done when: every viewpoint has its own list of reasons, each stated as something that happened.
 5. Which further reasons, including ones awkward to say aloud, are still missing from every list?
    REPEAT 5 UNTIL a round adds no new reason that differs in substance (MAX 3)

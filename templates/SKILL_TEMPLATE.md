@@ -29,7 +29,7 @@ Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md`
 
 1. <question>
    Done when: <condition>
-2. <question>                                          → steps/02-<slug>.md
+2. <question>                                          → step-guides/02-<slug>.md
    REPEAT 2 UNTIL <condition> (MAX 5)
 3. <question>
    IF <condition> GOTO END

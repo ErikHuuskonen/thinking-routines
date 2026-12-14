@@ -25,7 +25,7 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 STEP_RE = re.compile(r"^(\d+)\.\s+(\S.*?)(?:\s+→\s+(\S+))?\s*$")
 REPEAT_RE = re.compile(r"^REPEAT\s+(\d+)(?:-(\d+))?\s+UNTIL\s+\S.*\(MAX\s+(\d+)\)\s*$")
 IF_RE = re.compile(r"^IF\s+\S.*\s+GOTO\s+(\d+|END)(?:\s+\(MAX\s+(\d+)\))?\s*$")
-STEP_FILE_RE = re.compile(r"^steps/(\d{2})-[a-z0-9-]+\.md$")
+STEP_FILE_RE = re.compile(r"^step-guides/(\d{2})-[a-z0-9-]+\.md$")
 REQUIRED_SECTIONS = ("Purpose", "Input", "Steps", "Output")
 MAX_DESCRIPTION = 250
 
@@ -114,10 +114,10 @@ def check_steps(lines: list[str], routine: Routine) -> None:
 
 
 def check_link(link: str, step: int, routine: Routine) -> None:
-    """A '→ steps/NN-slug.md' link must exist and carry its step's number."""
+    """A '→ step-guides/NN-slug.md' link must exist and carry its step's number."""
     match = STEP_FILE_RE.match(link)
     if not match:
-        routine.error(f"step {step}: link {link!r} must look like steps/NN-slug.md")
+        routine.error(f"step {step}: link {link!r} must look like step-guides/NN-slug.md")
     elif int(match.group(1)) != step:
         routine.error(f"step {step}: link {link!r} has the number of another step")
     if not (routine.folder / link).is_file():
@@ -152,11 +152,11 @@ def check_control(at: int, line: str, routine: Routine) -> None:
 
 
 def check_orphans(linked: set[str], routine: Routine) -> None:
-    """Every file in steps/ must be linked from the step map."""
-    steps_dir = routine.folder / "steps"
+    """Every file in step-guides/ must be linked from the step map."""
+    steps_dir = routine.folder / "step-guides"
     if steps_dir.is_dir():
         for path in sorted(steps_dir.iterdir()):
-            relative = f"steps/{path.name}"
+            relative = f"step-guides/{path.name}"
             if relative not in linked:
                 routine.error(f"{relative} is not linked from the step map")
 
@@ -189,7 +189,25 @@ def load(folder: Path) -> Routine:
         routine.error("missing SOURCE.md")
     if "Steps" in sections:
         check_steps(sections["Steps"], routine)
+        check_move_map(routine)
     return routine
+
+
+def check_move_map(routine: Routine) -> None:
+    """SOURCE.md must have a '## Move map' table with exactly one row per step."""
+    source = routine.folder / "SOURCE.md"
+    if not source.is_file() or routine.steps == 0:
+        return
+    rows = split_sections(source.read_text(encoding="utf-8")).get("Move map")
+    if rows is None:
+        routine.error("SOURCE.md has no '## Move map' section")
+        return
+    numbers = [int(m.group(1)) for line in rows if (m := re.match(r"^\|\s*(\d+)\s*\|", line))]
+    expected = list(range(1, routine.steps + 1))
+    if sorted(numbers) != expected:
+        missing = sorted(set(expected) - set(numbers))
+        extra = sorted(n for n in set(numbers) if numbers.count(n) > 1 or n not in expected)
+        routine.error(f"SOURCE.md move map must have one row per step 1–{routine.steps}; missing {missing}, extra {extra}")
 
 
 def render(routines: list[Routine]) -> str:

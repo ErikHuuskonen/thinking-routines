@@ -9,3 +9,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 tools/build_index.py --check
+      - run: python3 -m unittest discover -s tests -v

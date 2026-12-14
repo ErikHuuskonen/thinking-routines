@@ -1,0 +1,16 @@
+{
+  "description": "After each turn that worked on a routine, check its trace against the step map and show the verdict.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/tools/check_trace.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -20,13 +20,13 @@ Arguments: $ARGUMENTS
 - If a routine skill was invoked directly (e.g. `/five-whys`), that is the routine; its folder is its own `${CLAUDE_SKILL_DIR}`.
 - Otherwise the first argument is the routine name: read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
   If the name is missing or unknown, read the index and use the `suggest-routine` skill instead.
-- Read the routine's `SKILL.md` in full. Do **not** read its `steps/` files or `SOURCE.md` yet.
+- Read the routine's `SKILL.md` in full. Do **not** read its `step-guides/` files or `SOURCE.md` yet.
 
 ## 2. Frame the problem from the conversation
 
 - The problem is the text after the routine name, if any; otherwise the problem being discussed in this conversation.
-- Before step 1, write one line: `Problem: <the problem in one sentence>`, followed by the items the routine's
-  `## Input` asks for, each taken from the conversation.
+- Before step 1, write `Routine: <name>` on its own line, then `Problem: <the problem in one sentence>`, followed by
+  the items the routine's `## Input` asks for, each taken from the conversation.
 - Ask the user only if the conversation does not contain the problem or a required input, or if it holds several
   candidate problems. Otherwise state your framing and proceed; the user can correct it.
 - Use everything already known in the conversation (facts, files, earlier findings) when answering the steps.
@@ -39,7 +39,7 @@ The `## Steps` section is the step map. Its syntax:
 ```
 1. <question>
    Done when: <condition>
-2. <question>                          → steps/02-<slug>.md
+2. <question>                          → step-guides/02-<slug>.md
    REPEAT 2 UNTIL <condition> (MAX 5)
 3. <question>
    IF <condition> GOTO 5
@@ -50,7 +50,7 @@ The `## Steps` section is the step map. Its syntax:
 | element | meaning |
 |---|---|
 | `N. <question>` | step N; answer exactly this question, about the framed problem |
-| `→ steps/NN-<slug>.md` | read this file (in the routine's folder) **when you reach step N**, not before, and follow it |
+| `→ step-guides/NN-<slug>.md` | read this file (in the routine's folder) **when you reach step N**, not before, and follow it |
 | `Done when:` | do not leave the step until this holds |
 | `REPEAT a UNTIL c (MAX k)` / `REPEAT a-b UNTIL c (MAX k)` | written under step b (or a). After finishing it: if `c` is false and fewer than `k` rounds are done, go back to step a. After `k` rounds continue and note that MAX was reached |
 | `IF c GOTO N` / `IF c GOTO END` | after finishing the step: if `c` holds, jump to step N or to the output |
@@ -90,3 +90,8 @@ To resume ("continue the routine"): read the newest unfinished state file and th
 ## 5. Finish
 
 Produce the result exactly as the routine's `## Output` describes. If a state file exists, set `current: END`.
+
+Then write the **trace** as the very last line: the step numbers in the order they were executed, one entry per
+round, then `END`, e.g. `Trace: 1 2 2 2 3 4 5 END`. Write it from what you actually did, not from the step map.
+A run that stopped early through `IF … GOTO END` ends its trace there. The plugin checks the trace against the step
+map when you finish (see `tools/check_trace.py`) and shows the user whether every step was executed.

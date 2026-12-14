@@ -25,11 +25,14 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `skills/suggest-routine/` | picks 1–3 routines from `INDEX.md` for the current problem |
 | `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`) |
 | `skills/<name>/SKILL.md` | one routine: frontmatter, run line, purpose, input, step map, output |
-| `skills/<name>/steps/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
-| `skills/<name>/SOURCE.md` | source and interpretations; not read when running |
+| `skills/<name>/step-guides/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
+| `skills/<name>/SOURCE.md` | source, **move map** (one row per step: which source move it performs, explicit or inferred), interpretations; not read when running |
 | `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
 | `templates/` | templates for `SKILL.md`, step files and `SOURCE.md` |
-| `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine (`--check` only checks; runs in CI) |
+| `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine incl. the move map (`--check` only checks; runs in CI) |
+| `tools/check_trace.py` | checks a run's `Trace:` line against the step map; also `python3 tools/check_trace.py <file>` |
+| `hooks/hooks.json` | Stop hook: after a turn that worked on a routine, shows `✓ name: n/n steps, path valid` or `⚠ …` |
+| `tests/` | unit tests for the tools (`python3 -m unittest discover -s tests`; runs in CI) |
 
 ## Working in this repo
 
@@ -41,6 +44,12 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
   the `allowed-tools` line of the template: it may read the engine and its step files, and write its run state, without
   a permission prompt. State lives in `~/.thinking-routines/runs/` because Claude Code protects `~/.claude/` from such writes.
 - Run state of long routines is written to `~/.thinking-routines/runs/`, never into a repository.
+
+## Run verification
+
+The engine writes `Routine: <name>` before step 1, a `### N.` heading per answer, and `Trace: 1 2 2 3 … END` last.
+The Stop hook checks that the trace is a path the step map allows (no skipped or reordered steps, loops within `MAX`)
+and that every traced step has an answer heading. It checks the path, not the quality of the answers.
 
 ## Rules
 

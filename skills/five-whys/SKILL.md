@@ -30,7 +30,7 @@ recurring instead of patching the symptom.
 
 1. What exactly happened, stated as one observable fact?
    Done when: the statement contains no explanation or blame, only what was observed.
-2. Why did the previous answer happen?                 → steps/02-ask-why.md
+2. Why did the previous answer happen?                 → step-guides/02-ask-why.md
    REPEAT 2 UNTIL the cause is one we can act on and that would prevent the problem (MAX 7)
 3. Read the chain backwards, joining the answers with "therefore": does every link hold?
    IF no GOTO 2 (MAX 2)
