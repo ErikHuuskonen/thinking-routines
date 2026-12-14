@@ -1,6 +1,6 @@
 ---
 name: run-routine
-description: Run a thinking routine from the routine bank on the problem in the current conversation, step by step, with loops, branches and resumable state. Use when the user asks to run, apply or continue a named routine.
+description: Run or resume a routine from the thinking-routines bank by its name. Use only when the user names a routine of the bank (or says "the routine") and asks to run or continue it.
 argument-hint: <routine-name> [problem, or empty to use the conversation]
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)
 ---
@@ -17,7 +17,8 @@ Arguments: $ARGUMENTS
 
 ## 1. Choose the routine
 
-- If a routine skill was invoked directly (e.g. `/five-whys`), that is the routine; its folder is its own `${CLAUDE_SKILL_DIR}`.
+- A routine invoked directly (e.g. `/five-whys`) carries the essential rules in its own `## How to run` block
+  (generated from `templates/RUN_RULES.md`); this file is then needed only for its §4 state file.
 - Otherwise the first argument is the routine name: read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
   If the name is missing or unknown, read the index and use the `suggest-routine` skill instead.
 - Read the routine's `SKILL.md` in full. Do **not** read its `step-guides/` files or `SOURCE.md` yet.
@@ -69,8 +70,8 @@ Rules for every step:
 
 ## 4. State (long runs only)
 
-Keep state in the conversation for short runs. Write a state file when the routine has a `REPEAT`, more than 8 steps,
-or the user asks to pause: `~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository.
+Keep state in the conversation for short runs. Write a state file only when the routine has more than 8 steps or the
+user asks to pause: `~/.thinking-routines/runs/<YYYYMMDD-HHMM>-<name>.md`, never inside the project repository.
 Update it after each step, before the next one.
 
 ```

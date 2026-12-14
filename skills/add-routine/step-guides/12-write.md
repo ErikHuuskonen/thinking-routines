@@ -12,7 +12,8 @@ If no clone is in reach, ask the user for its path, or offer to clone it.
 
 1. **Name:** short, lowercase, hyphens, says what the routine does (`pre-mortem`, `steelman`). Not a common command name.
 2. `skills/<name>/SKILL.md` from `templates/SKILL_TEMPLATE.md`:
-   - keep `disable-model-invocation`, `allowed-tools`, `argument-hint` and the run line exactly as in the template;
+   - keep `disable-model-invocation`, `allowed-tools`, `argument-hint` and the run-rules block exactly as in the template
+     (`tools/build_index.py` refreshes the block from `templates/RUN_RULES.md`);
    - `description` = the "use when" from step 4, max ~200 characters;
    - `## Purpose` from step 2, `## When not to use` from step 4, `## Input` = what must be known about the problem,
      `## Steps` from steps 6–8, `## Output` from step 9;

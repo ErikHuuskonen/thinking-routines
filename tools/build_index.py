@@ -2,7 +2,7 @@
 """Build INDEX.md from skills/*/SKILL.md (routines only) and check every routine's format.
 
 Usage:
-    python3 tools/build_index.py           check all routines, then rewrite INDEX.md
+    python3 tools/build_index.py           refresh the run-rules block in every routine, check all, rewrite INDEX.md
     python3 tools/build_index.py --check   check only; fail if INDEX.md is out of date
 
 Standard library only. Exit code 1 on any error.
@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 ROUTINES = ROOT / "skills"
 ENGINE_SKILLS = {"run-routine", "suggest-routine"}
 ALLOWED_TOOLS = "Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/runs/**), Edit(~/.thinking-routines/runs/**)"
-RUN_LINE = "Run this routine with the rules in `${CLAUDE_SKILL_DIR}/../run-routine/SKILL.md` on this problem: $ARGUMENTS"
+RUN_RULES = ROOT / "templates" / "RUN_RULES.md"
+RULES_START = "<!-- run-rules: generated from templates/RUN_RULES.md by tools/build_index.py; do not edit here -->"
+RULES_END = "<!-- /run-rules -->"
+RULES_RE = re.compile(re.escape(RULES_START) + r".*?" + re.escape(RULES_END), re.S)
 INDEX = ROOT / "INDEX.md"
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -49,7 +52,8 @@ class Routine:
     errors: list[str] = field(default_factory=list)
 
     def error(self, message: str) -> None:
-        self.errors.append(f"{self.folder.relative_to(ROOT)}: {message}")
+        where = self.folder.relative_to(ROOT) if self.folder.is_relative_to(ROOT) else self.folder
+        self.errors.append(f"{where}: {message}")
 
 
 def parse_frontmatter(text: str, routine: Routine) -> str:
@@ -180,8 +184,11 @@ def load(folder: Path) -> Routine:
         routine.error("frontmatter must set disable-model-invocation: true (routines run only on request)")
     if routine.meta.get("allowed-tools") != ALLOWED_TOOLS:
         routine.error(f"frontmatter must set allowed-tools: {ALLOWED_TOOLS} (as in templates/SKILL_TEMPLATE.md)")
-    if RUN_LINE not in skill.read_text(encoding="utf-8"):
-        routine.error("the run line from templates/SKILL_TEMPLATE.md is missing under the title")
+    block = RULES_RE.search(skill.read_text(encoding="utf-8"))
+    if block is None:
+        routine.error("the run-rules block from templates/SKILL_TEMPLATE.md is missing under the title")
+    elif block.group(0) != rules_block():
+        routine.error("the run-rules block is out of date: run python3 tools/build_index.py")
     for section in REQUIRED_SECTIONS:
         if section not in sections:
             routine.error(f"missing section ## {section}")
@@ -191,6 +198,18 @@ def load(folder: Path) -> Routine:
         check_steps(sections["Steps"], routine)
         check_move_map(routine)
     return routine
+
+
+def rules_block() -> str:
+    """The run-rules block every routine carries, from templates/RUN_RULES.md."""
+    return f"{RULES_START}\n{RUN_RULES.read_text(encoding='utf-8').strip()}\n{RULES_END}"
+
+
+def sync_rules(path: Path) -> None:
+    """Rewrite the run-rules block in one SKILL.md (or template) to match templates/RUN_RULES.md."""
+    text = path.read_text(encoding="utf-8")
+    if RULES_RE.search(text):
+        path.write_text(RULES_RE.sub(lambda _: rules_block(), text), encoding="utf-8")
 
 
 def check_move_map(routine: Routine) -> None:
@@ -230,6 +249,9 @@ def main(argv: list[str]) -> int:
     """Check all routines, then write or verify INDEX.md."""
     check_only = "--check" in argv
     folders = sorted(p for p in ROUTINES.iterdir() if p.is_dir() and p.name not in ENGINE_SKILLS) if ROUTINES.is_dir() else []
+    if not check_only:
+        for path in [ROOT / "templates" / "SKILL_TEMPLATE.md"] + [f / "SKILL.md" for f in folders if (f / "SKILL.md").is_file()]:
+            sync_rules(path)
     routines = [load(folder) for folder in folders]
     errors = [e for r in routines for e in r.errors]
     for message in errors:

@@ -24,11 +24,11 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `skills/run-routine/` | engine: step map syntax, framing the problem from the conversation, loops, state |
 | `skills/suggest-routine/` | picks 1–3 routines from `INDEX.md` for the current problem |
 | `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`) |
-| `skills/<name>/SKILL.md` | one routine: frontmatter, run line, purpose, input, step map, output |
+| `skills/<name>/SKILL.md` | one routine: frontmatter, run-rules block, purpose, input, step map, output |
 | `skills/<name>/step-guides/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
 | `skills/<name>/SOURCE.md` | source, **move map** (one row per step: which source move it performs, explicit or inferred), interpretations; not read when running |
 | `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
-| `templates/` | templates for `SKILL.md`, step files and `SOURCE.md` |
+| `templates/` | templates for `SKILL.md`, step files and `SOURCE.md`; `RUN_RULES.md` is the run-rules block copied into every routine (edit it there, then run `build_index.py`) |
 | `tools/build_index.py` | rebuilds `INDEX.md`, checks every routine incl. the move map (`--check` only checks; runs in CI) |
 | `tools/check_trace.py` | checks a run's `Trace:` line against the step map; also `python3 tools/check_trace.py <file>` |
 | `hooks/hooks.json` | Stop hook: after a turn that worked on a routine, shows `✓ name: n/n steps, path valid` or `⚠ …` |
