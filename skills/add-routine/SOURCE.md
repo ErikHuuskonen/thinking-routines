@@ -12,7 +12,7 @@ One row per step of the step map: which move of the source the step performs.
 | step | move | location in source | explicit / inferred |
 |---|---|---|---|
 | 1 | secure the material and record its source | — | inferred: repository rule (no routine from memory) |
-| 2 | state the method in one sentence and its kind (thinking or making) | proceduralization (Anderson 1982); declarative vs. procedural knowledge | explicit; the kind split is inferred: craft knowledge is lost if only questions are kept |
+| 2 | find the method through three lenses (author, actor, reader), state it in one sentence and its kind (thinking, making or practice) | proceduralization (Anderson 1982); declarative vs. procedural knowledge | explicit; the kind split is inferred: craft knowledge is lost if only questions are kept |
 | 3 | check the bank for the same method | — | inferred: repository practice |
 | 4 | define the kind of problem and the limits | conditions of application | inferred |
 | 5 | decompose into moves, explicit and implicit | cognitive task analysis (Crandall, Klein & Hoffman 2006) | explicit |
@@ -43,3 +43,9 @@ One row per step of the step map: which move of the source the step performs.
   reproduces the process but not its quality. The standard is kept as observable criteria and invented weak → good
   examples (cognitive apprenticeship, Collins, Brown & Newman 1989), and the routine ends by checking its result
   against them.
+- Step 2's three lenses (added 15.12.2026) let any material be mined, including arguments, news and poems: a text
+  shows what its author did (genre and move analysis, Swales 1990), what its people did (cognitive task analysis),
+  and what it asks of its reader. The kind `practice` covers bodily and physical skills, whose knowledge is partly
+  tacit (Polanyi 1966): the routine guides and asks for the person's report instead of performing the skill.
+- Step 5's guide adds argumentation schemes with their critical questions (Walton, Reed & Macagno 2008) for
+  arguments, and the probes of cognitive task analysis (cues, beginner mistakes, exceptions) for expert material.

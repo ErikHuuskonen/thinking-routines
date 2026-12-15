@@ -13,6 +13,28 @@ This is proceduralization (declarative description → procedure) by a light cog
 4. Find the decision points: where does the expert choose, judge or stop? Each becomes a move.
 5. Mark each move: `explicit (location)` or `inferred (reason)`.
 
+## Where the moves hide, by material
+
+- **Tutorial, how-to:** stated, but often in teaching order, not doing order; the checks experts make are left out.
+- **Argument, essay, philosophy:** each inference is a move. Name its pattern (from cause, from analogy, from
+  authority, from consequences, by definition, by counterexample) and the questions that test it (is the authority
+  competent here? does the analogy hold where it matters?): they become steps. Where reasons stop, note whether the
+  argument rests on a premise, a circle or an observation (see `foundation` in `docs/VOCABULARY.md`).
+- **News, story, case:** the moves are what someone decided and did, usually told as events. Ask at each event what
+  the person had to notice, weigh or choose for it to happen.
+- **Poem, literary text:** the moves are choices of image, order, turn and omission, or the way of attending the
+  text enacts. Say them as moves a writer or reader can repeat ("move from a concrete object to what depends on it").
+- **Physical skill, practice:** each move is *cue → action → what to feel or see*. Experts rarely name cues; infer them
+  and mark them inferred.
+
+## Probes for implicit moves
+
+Experts leave out what has become automatic. Ask of the material, for each stage:
+- What does the expert notice here that a beginner would miss (the cue)?
+- What would a beginner typically do wrong here, and how does the expert avoid it?
+- When does the expert break their own rule, and what tells them to?
+- How does the expert know a stage is finished?
+
 ## Watch out for
 
 - Advice ("be curious", "stay open") is an attitude, not a move. Keep it only if it can become a question

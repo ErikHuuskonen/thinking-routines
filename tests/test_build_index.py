@@ -59,7 +59,7 @@ class AnswerRuleTests(unittest.TestCase):
             for guide in (folder / "step-guides").iterdir():
                 build_index.sync_answer_footer(guide)
                 build_index.sync_answer_footer(guide)
-                self.assertIn("step 2", guide.read_text(encoding="utf-8"))
+                self.assertIn(f"step {int(guide.name[:2])}", guide.read_text(encoding="utf-8"))
             self.assertEqual(build_index.load(folder).errors, [])
 
 
@@ -105,6 +105,12 @@ class ReferencesTests(unittest.TestCase):
             self.assertEqual(build_index.load(folder).errors, [])
             (folder / "references" / "examples.md").write_text("# Examples\n", encoding="utf-8")
             self.assertTrue(any("not listed" in e for e in build_index.load(folder).errors))
+
+    def test_practice_routine_needs_listed_criteria(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "practice", None)
+            self.assertTrue(any("kind: practice needs" in e for e in build_index.load(folder).errors))
 
     def test_unknown_kind_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:

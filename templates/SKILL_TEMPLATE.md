@@ -5,7 +5,7 @@ argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [<tag>, <tag>]
-kind: <thinking | making>
+kind: <thinking | making | practice>
 needs: [<term from docs/VOCABULARY.md: what must exist before step 1>]
 output-kind: [<term from docs/VOCABULARY.md: what the routine produces>]
 signals: ["<a situation in the user's words where this routine fits>", "<another>"]
@@ -68,6 +68,13 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
    REPEAT 2 UNTIL <condition> (MAX 5)
 3. <question>
    IF <condition> GOTO END
+
+## References
+
+<Only for kind: making or practice; delete otherwise. One line per file in references/.>
+
+- references/criteria.md: <criteria, cues and safety limits; the step that checks the result or the person's report against it>
+- references/examples.md: <weak → good pairs for the main criteria>
 
 ## Output
 

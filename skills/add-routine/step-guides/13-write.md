@@ -15,7 +15,7 @@ If no clone is in reach, ask the user for its path, or offer to clone it.
    - keep `disable-model-invocation`, `allowed-tools`, `argument-hint` and the run-rules block exactly as in the template
      (`tools/build_index.py` refreshes the block from `templates/RUN_RULES.md`);
    - `description` = the "use when" from step 4, max ~200 characters;
-   - `kind:` the kind from step 2 (`thinking` or `making`);
+   - `kind:` the kind from step 2 (`thinking`, `making` or `practice`);
    - `needs:` (step 4) and `output-kind:` (step 9) as lists of terms from `docs/VOCABULARY.md`, and `signals:` (step 4)
      as a list of quoted situations in a user's words; if step 9 added a term, add its row to `docs/VOCABULARY.md`
      with what it counts as. `build_index.py` regenerates `PROBLEM_MAP.md`; check that the new routine's chains make sense;
@@ -23,12 +23,12 @@ If no clone is in reach, ask the user for its path, or offer to clone it.
      `## Steps` from steps 6–8, `## Output` from step 9;
    - a step is its line plus at most two sub-lines; longer guidance goes to `step-guides/NN-<slug>.md`
      (from `templates/STEP_TEMPLATE.md`), linked with `→`;
-   - for a making process, a `## References` section listing each file of step 10 as
+   - for a making process or a practice, a `## References` section listing each file of step 10 as
      `- references/<file>.md: <what it holds and at which steps it is used>`.
 3. `skills/<name>/SOURCE.md` from `templates/SOURCE_TEMPLATE.md`: the source from step 1; the **move map** with
    exactly one row per step of the final step map (step 5's moves, marked explicit with location or inferred with
    reason); and under *Interpretations* every change made in steps 11–12. The checker fails if a step has no row.
-4. For a making process, `skills/<name>/references/criteria.md` and `references/examples.md` from step 10
+4. For a making process or a practice, `skills/<name>/references/criteria.md` and `references/examples.md` from step 10
    (from `templates/CRITERIA_TEMPLATE.md` and `templates/EXAMPLES_TEMPLATE.md`), with the source location of every
    criterion that comes from the material.
 5. **Copyright:** the repo is public. Own words only; at most a short quotation with its location.

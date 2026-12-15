@@ -1,13 +1,13 @@
 ---
 name: five-whys
-description: Find the root cause of a concrete problem by asking "why?" repeatedly until you reach a cause you can act on. Use for incidents, recurring failures and process problems.
+description: Ask "why?" repeatedly until you reach a cause you can act on, or the point where no new why arises: what the problem or belief rests on. Use for incidents, recurring failures and unexamined beliefs.
 argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [root-cause, problem-solving]
-needs: [observed-problem]
-output-kind: [root-cause]
-signals: ["the same failure keeps coming back", "a fix treated the symptom, not the cause", "an incident needs a cause that can be acted on"]
+needs: [situation]
+output-kind: [root-cause, foundation]
+signals: ["the same failure keeps coming back", "a fix treated the symptom, not the cause", "an incident needs a cause that can be acted on", "a belief or rule is taken for granted and nobody knows what it rests on"]
 ---
 
 # Five Whys
@@ -58,20 +58,28 @@ recurring instead of patching the symptom.
 
 ## Input
 
-- The concrete problem that has happened: what, where, when.
+- The concrete problem that has happened (what, where, when), or the belief or rule to be examined.
 
 ## Steps
 
-1. What exactly happened, stated as one observable fact?
-   Done when: the statement contains no explanation or blame, only what was observed.
+1. What exactly happened, or what exactly is claimed, stated as one sentence?
+   Done when: the sentence holds only what was observed or what is claimed, with no explanation or blame.
 2. Why did the previous answer happen?                 → step-guides/02-ask-why.md
-   REPEAT 2 UNTIL the cause is one we can act on and that would prevent the problem (MAX 7)
+   REPEAT 2 UNTIL the cause can be acted on, or no new why arises (the answer circles back, is accepted, or is a bare observation) (MAX 7)
 3. Read the chain backwards, joining the answers with "therefore": does every link hold?
    IF no GOTO 2 (MAX 2)
+   IF the chain ended without a cause that can be acted on GOTO 6
 4. What single change removes this cause?
    Done when: the change has an owner and can be checked.
 5. How will we know the change worked?
+   IF the chain ended at a cause that can be acted on GOTO END
+6. Where does the chain stop: does it circle back, rest on an accepted premise, or end in a bare observation?  → step-guides/06-foundation.md
+   Done when: the end is named as circle, premise or observation, and what the problem or belief rests on is stated in one sentence.
 
 ## Output
 
-A chain `problem → why 1 → … → root cause`, then the change, its owner and the check, in a short table.
+- **Ended at a cause that can be acted on:** the chain `problem → why 1 → … → root cause`, then the change, its owner
+  and the check, in a short table.
+- **Ended without one:** the chain down to its end, the kind of end (circle, premise or observation), and the
+  foundation in one sentence: what the problem or belief rests on, and whether that is something to accept, test or
+  question further.

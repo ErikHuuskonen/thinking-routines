@@ -49,13 +49,18 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
 Here "the problem" is **the material**: the routine turns the way of thinking or working described in it into an
 ordered question list (a cognitive protocol) that a language model can apply to new problems. Theory: `docs/THEORY.md`.
 
-The material teaches one of two kinds of method (step 2):
+Any material can be mined, not only material written as instructions: a tutorial, an essay, a philosophical
+argument, a news story, a conversation, a poem. Step 2 reads it through three lenses (what its author does, what the
+people in it do, what it asks of its reader) and keeps the method that transfers. The method is of one of three kinds:
 
 - **thinking**: the questions alone carry the method (five whys, pre-mortem). The routine keeps the method and drops
   the material's content.
 - **making**: doing it well also depends on craft knowledge in the material: quality criteria, rules of thumb and
   what good and weak results look like (designing a web page, writing a pitch). The routine keeps the process as
   questions and the craft knowledge, in our own words, as `references/` files the run checks its result against.
+- **practice**: a person does it with their body or in the physical world (a movement, a hand skill, a breathing
+  or attention exercise). Claude cannot perform or observe it: the routine guides the person through cue → action →
+  what to notice, asks them to report, and keeps the cues, feedback signs and safety limits in `references/`.
 
 ## Purpose
 
@@ -67,7 +72,8 @@ method (and, for a making process, its standards) and drops the material's speci
 ## When not to use
 
 - No material has been given: ask for it first; never build a routine from memory of a source.
-- The material holds facts, opinions or a story but no way of thinking or working that could be repeated.
+- Never only because the material is a story, a news item, an argument or a poem: step 2 looks for the method
+  behind it. End there only if none of the three lenses finds one that works beyond this material.
 - The method already exists in the bank: edit that routine instead.
 
 ## Input
@@ -80,9 +86,9 @@ method (and, for a making process, its standards) and drops the material's speci
 
 1. What is the material, and where exactly does the method appear in it?           → step-guides/01-material.md
    Done when: the method's passages are readable here and the source is recorded (work, author, location).
-2. What method does it teach, as one sentence "to <goal>, <what the thinker does>", and is it thinking or making?
-   Done when: the sentence is written and the kind is chosen: making if doing it well needs the material's criteria or examples.
-   IF the material holds no repeatable method GOTO END
+2. Through which lens does the material hold a method that transfers, what is it in one sentence, and of which kind?  → step-guides/02-lens.md
+   Done when: lens, sentence "to <goal>, <what one does>" and kind (thinking, making or practice) are chosen, with the reason.
+   IF no lens yields a method that works beyond this material GOTO END
 3. Does the bank already contain this method? (read `INDEX.md`)
    IF an existing routine covers it GOTO END
 4. For what kind of problem is the method meant, and when does it not fit?
@@ -97,7 +103,7 @@ method (and, for a making process, its standards) and drops the material's speci
 9. What should the routine produce at the end?
    Done when: a concrete form from the answers and its term in `docs/VOCABULARY.md` (add a term only if none fits); steps feed the memory.
    IF the kind from step 2 is thinking GOTO 11
-10. Which quality criteria, rules and examples does doing it well depend on?       → step-guides/10-craft.md
+10. Which criteria, cues, rules and examples does doing it well depend on?          → step-guides/10-craft.md
     Done when: every criterion is observable, every example shows a good and a weak result, and a step checks the result.
 11. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/11-transfer.md
     IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)

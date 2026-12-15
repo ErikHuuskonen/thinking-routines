@@ -20,6 +20,10 @@ executes the result.
 | **Reasoning procedure** | A systematic method of reasoning. | the routine as executed by the model |
 | **Craft knowledge and standards** | In a making process (design, writing) expertise includes the standard a result must meet, which apprentices learn from modelled examples and articulated criteria (Collins, Brown & Newman 1989); a pattern pairs a recurring problem with the core of its solution and the reasons it works (Alexander et al. 1977). | `kind: making`, `add-routine` step 10, `references/criteria.md` and `examples.md` |
 | **Problem → solution indexes** | TRIZ maps a problem, recast in general terms, to the principles that solve that kind of problem (Altshuller); a pattern language links each pattern to the problem it solves and to the patterns that solve the new problems its solution creates (Alexander et al. 1977). | `docs/VOCABULARY.md`, `PROBLEM_MAP.md` (routines by output, chains), `suggest-routine` |
+| **Knowing how vs. knowing that** | Knowing how to do something is not reducible to knowing facts about it (Ryle 1949); part of skill is tacit, known but not fully sayable (Polanyi 1966); rules help beginners, while experts act on recognised situations (Dreyfus & Dreyfus 1986). | routines are scaffolds, not the skill itself; `kind: practice` guides the person and asks for their report |
+| **Move analysis of texts** | Every genre is a sequence of rhetorical moves that writers repeat (Swales 1990): any text, not only instructions, shows the moves of its author. | `add-routine` step 2: the three lenses (author, actor, reader) |
+| **Argumentation schemes** | Everyday arguments follow recurring patterns (from analogy, from authority, from consequences …), each with critical questions that test it (Walton, Reed & Macagno 2008). | `add-routine` step 5: an argument's inferences become steps and their critical questions become checks |
+| **Agrippa's trilemma** | A chain of justification ends in a circle, an accepted premise, or a regress cut off at some point (Sextus Empiricus; Albert 1968). Where it ends shows what the knowledge rests on. | `foundation` in `docs/VOCABULARY.md`; `five-whys` step 6 |
 | **Making thinking visible** | Externalizing expert thinking so it can be observed and practised (Collins, Brown & Newman 1989; Ritchhart et al. 2011). | each step's answer is written under its own heading |
 | **Transfer** | Applying what was learned to new, different situations (Perkins & Salomon 1992). | `add-routine` step 11: test on two unrelated problems |
 
@@ -41,18 +45,28 @@ Wei et al. 2022), planning before solving (Plan-and-Solve, Wang et al. 2023), de
 6. **Transfer test before adding**: a routine must work on problems unlike its source's examples.
 7. **A making process keeps its standard**: criteria and weak → good examples in our own words, and a final step that
    checks the result against them; otherwise the routine reproduces the process but not its quality.
+8. **Any material can be mined**: read it through the author's, the actors' and the reader's lens; a story, an argument or a
+   poem holds a method even when it teaches none on purpose. A practice keeps its cues and safety limits and asks the
+   person for their report, because the skill itself cannot be written down whole.
 
 ## References
 
 - Alexander, C., Ishikawa, S., & Silverstein, M. (1977). *A pattern language: Towns, buildings, construction*. Oxford University Press.
+- Albert, H. (1968). *Traktat über kritische Vernunft*. Mohr Siebeck.
 - Altshuller, G. (1984). *Creativity as an exact science: The theory of the solution of inventive problems*. Gordon and Breach.
 - Anderson, J. R. (1982). Acquisition of cognitive skill. *Psychological Review*, 89(4), 369–406. https://doi.org/10.1037/0033-295X.89.4.369
+- Dreyfus, H. L., & Dreyfus, S. E. (1986). *Mind over machine: The power of human intuition and expertise in the era of the computer*. Free Press.
 - Collins, A., Brown, J. S., & Newman, S. E. (1989). Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics. In L. B. Resnick (Ed.), *Knowing, learning, and instruction* (pp. 453–494). Erlbaum.
 - Crandall, B., Klein, G., & Hoffman, R. R. (2006). *Working minds: A practitioner's guide to cognitive task analysis*. MIT Press. https://doi.org/10.7551/mitpress/7304.001.0001
+- Polanyi, M. (1966). *The tacit dimension*. Doubleday.
 - Paul, R., & Elder, L. (2016). *The thinker's guide to Socratic questioning*. Foundation for Critical Thinking.
 - Perkins, D. N., & Salomon, G. (1992). Transfer of learning. In *International encyclopedia of education* (2nd ed.). Pergamon.
 - Ritchhart, R., Church, M., & Morrison, K. (2011). *Making thinking visible: How to promote engagement, understanding, and independence for all learners*. Jossey-Bass.
-- Schank, R. C., & Abelson, R. P. (1977). *Scripts, plans, goals and understanding*. Erlbaum.
+- Ryle, G. (1949). *The concept of mind*. Hutchinson.
+- Schank, R. C., & Abelson, R. P. (1977).
+- Sextus Empiricus. *Outlines of Pyrrhonism*, book I (the five modes of Agrippa).
+- Swales, J. M. (1990). *Genre analysis: English in academic and research settings*. Cambridge University Press.
+- Walton, D., Reed, C., & Macagno, F. (2008). *Argumentation schemes*. Cambridge University Press. *Scripts, plans, goals and understanding*. Erlbaum.
 - Wang, L., et al. (2023). Plan-and-Solve prompting: Improving zero-shot chain-of-thought reasoning by large language models. *ACL 2023*. https://doi.org/10.18653/v1/2023.acl-long.147
 - Wei, J., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. *NeurIPS 2022*.
 - Wood, D., Bruner, J. S., & Ross, G. (1976). The role of tutoring in problem solving. *Journal of Child Psychology and Psychiatry*, 17(2), 89–100. https://doi.org/10.1111/j.1469-7610.1976.tb00381.x

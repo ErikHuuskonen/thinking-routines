@@ -13,10 +13,12 @@ what each of those routines needs first. A row with no routine is a gap in the b
 |---|---|---|---|
 | situation | something is happening or puzzling, not yet framed as a problem | — | — |
 | observed-problem | a concrete failure or symptom that has happened: what, where, when | — | — |
+| claim | a statement, belief or rule that someone holds or acts on | — | — |
 | goal | what should exist or be true at the end, stated loosely | — | — |
-| problem-statement | what is sought, what is given, and the requirements the answer must meet | essence-analogy (as framing), five-whys (as root-cause) | essence-analogy: situation; five-whys: observed-problem |
+| problem-statement | what is sought, what is given, and the requirements the answer must meet | essence-analogy (as framing), five-whys (as root-cause) | essence-analogy: situation; five-whys: situation |
 | framing | an explicit account of what a situation essentially is, with comparisons to test it | essence-analogy | essence-analogy: situation |
-| root-cause | a cause of an observed problem that can be acted on | five-whys | five-whys: observed-problem |
+| root-cause | a cause of an observed problem that can be acted on | five-whys | five-whys: situation |
+| foundation | where a chain of why-questions stops producing new questions (a circle, an accepted premise or a bare observation), and which of these it is: what the knowledge rests on | five-whys | five-whys: situation |
 | options | two or more alternatives to choose between | — | — |
 | decision | a chosen option with its reasons | — | — |
 | plan | a course of action not yet carried out: what, by whom, to achieve what | polya-four-phases, system-design (as design) | polya-four-phases: problem-statement; system-design: goal |
@@ -41,7 +43,7 @@ Situations, in the user's words, in which each routine is the likely fit.
 
 - **add-routine** (material → routine): a book, video or podcast teaches a method worth repeating; a way of working should become reusable
 - **essence-analogy** (situation → framing): it is unclear what is really going on; a comparison or label is used for the situation without being checked; stuck in the obvious way of seeing it
-- **five-whys** (observed-problem → root-cause): the same failure keeps coming back; a fix treated the symptom, not the cause; an incident needs a cause that can be acted on
+- **five-whys** (situation → root-cause, foundation): the same failure keeps coming back; a fix treated the symptom, not the cause; an incident needs a cause that can be acted on; a belief or rule is taken for granted and nobody knows what it rests on
 - **polya-four-phases** (problem-statement → solution, plan): it is clear what is sought but not how to get there; no method comes to mind; a first attempt failed and a new plan is needed
 - **pre-mortem** (plan → risk-list): about to commit to a plan, launch or change; everyone agrees with the plan too easily; the plan can still be adjusted
 - **system-design** (goal → design): a service, backend or data pipeline has to be built; nobody knows how much load the system must take; an architecture is proposed without numbers

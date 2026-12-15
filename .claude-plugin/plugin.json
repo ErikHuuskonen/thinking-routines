@@ -1,7 +1,7 @@
 {
   "name": "thinking-routines",
   "description": "A bank of thinking routines: ordered question lists that Claude runs on the problem in the current conversation.",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "author": {
     "name": "Erik Huuskonen"
   },
