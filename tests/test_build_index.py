@@ -121,5 +121,66 @@ class ReferencesTests(unittest.TestCase):
             self.assertIn("· making ·", build_index.render([build_index.load(folder)]))
 
 
+class ProblemMapTests(unittest.TestCase):
+    """needs/output-kind/signals use the vocabulary, and PROBLEM_MAP.md finds routines by output and chains them."""
+
+    VOCAB = {
+        "observed-problem": ("a failure that happened", []),
+        "root-cause": ("an actionable cause", ["problem-statement"]),
+        "problem-statement": ("what is sought", ["goal"]),
+        "goal": ("what should exist", []),
+        "solution": ("an answer", []),
+        "decision": ("a choice", []),
+    }
+
+    def routine(self, name: str, needs: str, output: str, signals: str = '["a signal"]') -> "build_index.Routine":
+        r = build_index.Routine(Path("/tmp") / name)
+        r.meta.update({"needs": needs, "output-kind": output, "signals": signals})
+        return r
+
+    def test_parse_list_handles_terms_and_quoted_phrases(self):
+        self.assertEqual(build_index.parse_list("[a, b-c]"), ["a", "b-c"])
+        self.assertEqual(build_index.parse_list('["x, y", "z"]'), ["x, y", "z"])
+        self.assertEqual(build_index.parse_list("a, b"), [])
+
+    def test_vocabulary_file_parses_with_counts_as(self):
+        vocab = build_index.load_vocabulary()
+        self.assertIn("root-cause", vocab)
+        self.assertIn("problem-statement", vocab["root-cause"][1])
+
+    def test_all_routines_declare_known_terms(self):
+        vocab = build_index.load_vocabulary()
+        for skill in build_index.ROUTINES.glob("*/SKILL.md"):
+            if skill.parent.name in build_index.ENGINE_SKILLS:
+                continue
+            with self.subTest(routine=skill.parent.name):
+                r = build_index.Routine(skill.parent)
+                build_index.parse_frontmatter(skill.read_text(encoding="utf-8"), r)
+                build_index.check_map_fields(r, vocab)
+                self.assertEqual(r.errors, [])
+
+    def test_unknown_or_missing_terms_are_reported(self):
+        r = self.routine("x", "[nonsense]", "[]", "[]")
+        build_index.check_map_fields(r, self.VOCAB)
+        joined = " ".join(r.errors)
+        self.assertIn("unknown term 'nonsense'", joined)
+        self.assertIn("output-kind: is missing", joined)
+        self.assertIn("signals: is missing", joined)
+
+    def test_counts_as_is_one_level_only(self):
+        self.assertTrue(build_index.satisfies("root-cause", "problem-statement", self.VOCAB))
+        self.assertFalse(build_index.satisfies("root-cause", "goal", self.VOCAB))
+
+    def test_map_lists_producers_chains_and_gaps(self):
+        routines = [
+            self.routine("why", "[observed-problem]", "[root-cause]"),
+            self.routine("solve", "[problem-statement]", "[solution]"),
+        ]
+        text = build_index.render_map(routines, self.VOCAB)
+        self.assertIn("| problem-statement | what is sought | why (as root-cause) | why: observed-problem |", text)
+        self.assertIn("- why → solve (root-cause counts as problem-statement)", text)
+        self.assertIn("| decision | a choice | — | — |", text)
+
+
 if __name__ == "__main__":
     unittest.main()

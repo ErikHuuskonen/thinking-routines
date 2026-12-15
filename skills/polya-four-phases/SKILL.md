@@ -5,6 +5,9 @@ argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [problem-solving, heuristics, planning]
+needs: [problem-statement]
+output-kind: [solution, plan]
+signals: ["it is clear what is sought but not how to get there", "no method comes to mind", "a first attempt failed and a new plan is needed"]
 ---
 
 # Polya's four phases

@@ -5,6 +5,9 @@ argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [risk, planning, decision-making]
+needs: [plan]
+output-kind: [risk-list]
+signals: ["about to commit to a plan, launch or change", "everyone agrees with the plan too easily", "the plan can still be adjusted"]
 ---
 
 # Pre-mortem

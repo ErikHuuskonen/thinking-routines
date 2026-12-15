@@ -5,6 +5,9 @@ argument-hint: "<the material, a file path, or 'this conversation'>"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [meta, proceduralization, routine-design, craft-knowledge]
+needs: [material]
+output-kind: [routine]
+signals: ["a book, video or podcast teaches a method worth repeating", "a way of working should become reusable"]
 ---
 
 # Add a routine (proceduralize a thinking method or a making process)
@@ -83,7 +86,7 @@ method (and, for a making process, its standards) and drops the material's speci
 3. Does the bank already contain this method? (read `INDEX.md`)
    IF an existing routine covers it GOTO END
 4. For what kind of problem is the method meant, and when does it not fit?
-   Done when: one "use when" sentence and at least one "not when" case, both free of the material's specifics.
+   Done when: a "use when" sentence, 2–4 signals in a user's words, a "not when" case, and what it needs as a term of `docs/VOCABULARY.md`.
 5. Which moves does an expert make, in order, including those the material leaves implicit? → step-guides/05-moves.md
    Done when: every move is marked explicit (with its location) or inferred (with the reason).
 6. Which single question triggers each move?                                       → step-guides/06-questions.md
@@ -92,7 +95,7 @@ method (and, for a making process, its standards) and drops the material's speci
 8. How can one tell that each step is done?
    Done when: every step whose end is not obvious has an observable `Done when:`.
 9. What should the routine produce at the end?
-   Done when: a concrete form (table, decision + reasons, list, a made artifact) from the answers; steps feed the memory (run-routine §4).
+   Done when: a concrete form from the answers and its term in `docs/VOCABULARY.md` (add a term only if none fits); steps feed the memory.
    IF the kind from step 2 is thinking GOTO 11
 10. Which quality criteria, rules and examples does doing it well depend on?       → step-guides/10-craft.md
     Done when: every criterion is observable, every example shows a good and a weak result, and a step checks the result.

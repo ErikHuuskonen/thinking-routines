@@ -5,6 +5,9 @@ argument-hint: "[situation or analogy, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [analogy, framing, understanding, creativity]
+needs: [situation]
+output-kind: [framing]
+signals: ["it is unclear what is really going on", "a comparison or label is used for the situation without being checked", "stuck in the obvious way of seeing it"]
 ---
 
 # Essence analogy

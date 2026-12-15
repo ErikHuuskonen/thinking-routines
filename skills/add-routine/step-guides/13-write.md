@@ -16,6 +16,9 @@ If no clone is in reach, ask the user for its path, or offer to clone it.
      (`tools/build_index.py` refreshes the block from `templates/RUN_RULES.md`);
    - `description` = the "use when" from step 4, max ~200 characters;
    - `kind:` the kind from step 2 (`thinking` or `making`);
+   - `needs:` (step 4) and `output-kind:` (step 9) as lists of terms from `docs/VOCABULARY.md`, and `signals:` (step 4)
+     as a list of quoted situations in a user's words; if step 9 added a term, add its row to `docs/VOCABULARY.md`
+     with what it counts as. `build_index.py` regenerates `PROBLEM_MAP.md`; check that the new routine's chains make sense;
    - `## Purpose` from step 2, `## When not to use` from step 4, `## Input` = what must be known about the problem,
      `## Steps` from steps 6–8, `## Output` from step 9;
    - a step is its line plus at most two sub-lines; longer guidance goes to `step-guides/NN-<slug>.md`
