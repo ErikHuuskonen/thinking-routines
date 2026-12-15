@@ -19,6 +19,7 @@ what each of those routines needs first. A row with no routine is a gap in the b
 | framing | an explicit account of what a situation essentially is, with comparisons to test it | essence-analogy | essence-analogy: situation |
 | root-cause | a cause of an observed problem that can be acted on | five-whys | five-whys: situation |
 | foundation | where a chain of why-questions stops producing new questions (a circle, an accepted premise or a bare observation), and which of these it is: what the knowledge rests on | five-whys | five-whys: situation |
+| assessment | a judgement of how well a claim or argument holds: its premises, the patterns of its inferences, and which tests it passes, fails or leaves open | argument-schemes | argument-schemes: claim |
 | options | two or more alternatives to choose between | — | — |
 | decision | a chosen option with its reasons | — | — |
 | plan | a course of action not yet carried out: what, by whom, to achieve what | polya-four-phases, system-design (as design) | polya-four-phases: problem-statement; system-design: goal |
@@ -42,6 +43,7 @@ A → B: what A produces is what B needs, so A can run first when B's input is m
 Situations, in the user's words, in which each routine is the likely fit.
 
 - **add-routine** (material → routine): a book, video or podcast teaches a method worth repeating; a way of working should become reusable
+- **argument-schemes** (claim → assessment): someone argues for something and I am not sure it holds; an expert, a study, a statistic or an analogy is used to settle a question; I need to make a case and want to find its weak points first; a debate goes round in circles
 - **essence-analogy** (situation → framing): it is unclear what is really going on; a comparison or label is used for the situation without being checked; stuck in the obvious way of seeing it
 - **five-whys** (situation → root-cause, foundation): the same failure keeps coming back; a fix treated the symptom, not the cause; an incident needs a cause that can be acted on; a belief or rule is taken for granted and nobody knows what it rests on
 - **polya-four-phases** (problem-statement → solution, plan): it is clear what is sought but not how to get there; no method comes to mind; a first attempt failed and a new plan is needed
