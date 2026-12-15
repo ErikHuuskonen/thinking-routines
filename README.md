@@ -21,7 +21,9 @@ claude plugin update thinking-routines@thinking-routines
 ## Use
 
 - `/five-whys` runs a routine on the current problem (also `/thinking-routines:five-whys`; add the problem after the command if you like)
-- "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
+- "Which routine fits this?" or `/thinking-routines:suggest-routine` asks what you have and what you need at the end,
+  and finds the routine, or a chain of routines, that produces it from [`PROBLEM_MAP.md`](PROBLEM_MAP.md). Needs that
+  nothing in the bank meets are logged locally to `~/.thinking-routines/gaps.md`: a list of what to learn next
 - `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone).
   If the material teaches a **making process** (e.g. how to design a good-looking web page), the routine also keeps
   the craft's standard as criteria and examples in `references/`, and checks its result against them

@@ -6,6 +6,9 @@ disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [<tag>, <tag>]
 kind: <thinking | making>
+needs: [<term from docs/VOCABULARY.md: what must exist before step 1>]
+output-kind: [<term from docs/VOCABULARY.md: what the routine produces>]
+signals: ["<a situation in the user's words where this routine fits>", "<another>"]
 mode: <optional: interactive>
 ---
 

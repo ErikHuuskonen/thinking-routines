@@ -5,6 +5,9 @@ argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [architecture, scalability, design, estimation]
+needs: [goal]
+output-kind: [design]
+signals: ["a service, backend or data pipeline has to be built", "nobody knows how much load the system must take", "an architecture is proposed without numbers"]
 kind: making
 ---
 

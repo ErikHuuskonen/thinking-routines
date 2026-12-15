@@ -5,6 +5,9 @@ argument-hint: "[problem, or empty to use the conversation]"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [root-cause, problem-solving]
+needs: [observed-problem]
+output-kind: [root-cause]
+signals: ["the same failure keeps coming back", "a fix treated the symptom, not the cause", "an incident needs a cause that can be acted on"]
 ---
 
 # Five Whys
