@@ -27,7 +27,10 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
   earlier answer of this routine to the same step, build on it or contest it; do not repeat it.
 - Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.
   If a step does not apply, write `Not applicable:` and one reason.
-- `→ step-guides/…`: read that file in this routine's folder (`${CLAUDE_SKILL_DIR}`) when you reach the step, not before.
+- `→ step-guides/…`: before step 1, read every step guide the step map links (in this routine's folder,
+  `${CLAUDE_SKILL_DIR}`), all at once; apply each one at its step.
+- Write every answer as visible text under its heading, in one continuous reply. If a step needs a tool call (a file,
+  a command), write the answers so far first. An answer only in your thinking does not count: the trace check looks for the headings.
 - `Done when:` must hold before you move on.
 - `REPEAT a-b UNTIL c (MAX k)`: after step b, if c is false and fewer than k rounds are done, go back to step a.
 - `IF c GOTO N` / `IF c GOTO END`: after the step, if c holds, jump. A backward jump has `(MAX k)`: take it at most k times.

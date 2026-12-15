@@ -25,7 +25,7 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `skills/suggest-routine/` | picks 1–3 routines from `INDEX.md` for the current problem |
 | `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`) |
 | `skills/<name>/SKILL.md` | one routine: frontmatter, run-rules block, purpose, input, step map, output |
-| `skills/<name>/step-guides/NN-<slug>.md` | optional long instructions for step NN, read only at that step |
+| `skills/<name>/step-guides/NN-<slug>.md` | optional long instructions for step NN; all guides are read before step 1 and applied at their step (a tool call between answers made models answer in hidden thinking) |
 | `skills/<name>/SOURCE.md` | source, **move map** (one row per step: which source move it performs, explicit or inferred), interpretations; not read when running |
 | `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
 | `templates/` | templates for `SKILL.md`, step files and `SOURCE.md`; `RUN_RULES.md` is the run-rules block copied into every routine (edit it there, then run `build_index.py`) |

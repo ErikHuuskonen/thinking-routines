@@ -21,7 +21,7 @@ Arguments: $ARGUMENTS
   `## How to run` block (generated from `templates/RUN_RULES.md`); this file is then needed only for §4.
 - Otherwise the first argument is the routine name: read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
   If the name is missing or unknown, read the index and use the `suggest-routine` skill instead.
-- Read the routine's `SKILL.md` in full. Do **not** read its `step-guides/` files or `SOURCE.md` yet.
+- Read the routine's `SKILL.md` in full. Then read all of its `step-guides/` files at once, before step 1 (so that no tool call falls between two answers). Do **not** read `SOURCE.md`.
   Its `## How to run` block applies; its `!` line is not executed when read, so use the memory loaded below.
 - Memory of this project or conversation (§4), loaded for this run; logs of earlier runs show as headers only,
   so read the memory file's `### Run … · <name>` sections before step 1 if any exist:
@@ -57,7 +57,7 @@ The `## Steps` section is the step map. Its syntax:
 | element | meaning |
 |---|---|
 | `N. <question>` | step N; answer exactly this question, about the framed problem |
-| `→ step-guides/NN-<slug>.md` | read this file (in the routine's folder) **when you reach step N**, not before, and follow it |
+| `→ step-guides/NN-<slug>.md` | read this file (in the routine's folder) before step 1, with the other guides, and follow it **at step N** |
 | `Done when:` | do not leave the step until this holds |
 | `REPEAT a UNTIL c (MAX k)` / `REPEAT a-b UNTIL c (MAX k)` | written under step b (or a). After finishing it: if `c` is false and fewer than `k` rounds are done, go back to step a. After `k` rounds continue and note that MAX was reached |
 | `IF c GOTO N` / `IF c GOTO END` | after finishing the step: if `c` holds, jump to step N or to the output |

@@ -35,5 +35,33 @@ class RunRulesBlockTests(unittest.TestCase):
             self.assertEqual(build_index.load(folder).errors, [])
 
 
+class AnswerRuleTests(unittest.TestCase):
+    """Every step guide ends with the generated rule to answer the step in visible text."""
+
+    def test_all_step_guides_end_with_their_rule(self):
+        for guide in build_index.ROUTINES.glob("*/step-guides/*.md"):
+            with self.subTest(guide=str(guide)):
+                text = guide.read_text(encoding="utf-8")
+                self.assertTrue(text.endswith(build_index.answer_footer(guide)))
+                self.assertEqual(text.count(build_index.ANSWER_START), 1)
+
+    def test_missing_rule_is_reported_and_sync_adds_it_once(self):
+        source = build_index.ROUTINES / "five-whys"
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "five-whys"
+            (folder / "step-guides").mkdir(parents=True)
+            for name in ("SKILL.md", "SOURCE.md"):
+                (folder / name).write_text((source / name).read_text(encoding="utf-8"), encoding="utf-8")
+            for guide in (source / "step-guides").iterdir():
+                body = guide.read_text(encoding="utf-8").split(build_index.ANSWER_START)[0]
+                (folder / "step-guides" / guide.name).write_text(body, encoding="utf-8")
+            self.assertTrue(any("answer rule" in e for e in build_index.load(folder).errors))
+            for guide in (folder / "step-guides").iterdir():
+                build_index.sync_answer_footer(guide)
+                build_index.sync_answer_footer(guide)
+                self.assertIn("step 2", guide.read_text(encoding="utf-8"))
+            self.assertEqual(build_index.load(folder).errors, [])
+
+
 if __name__ == "__main__":
     unittest.main()
