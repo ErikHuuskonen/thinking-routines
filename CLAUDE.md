@@ -25,10 +25,10 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 | `docs/VOCABULARY.md` | the fixed terms for what routines need and produce, and which term counts as which |
 | `skills/run-routine/` | engine: step map syntax, framing the problem from the conversation, loops, state |
 | `skills/suggest-routine/` | frames the current problem as *have → need*, finds routines (or a chain of up to three) in `PROBLEM_MAP.md` that produce the need, and logs unmet needs to `~/.thinking-routines/gaps.md` |
-| `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`); a `thinking` method becomes questions only, a `making` process also gets `references/` |
+| `skills/add-routine/` | the meta-routine: turns the method in user-given material into a new routine (itself a routine, listed in `INDEX.md`); any material (tutorial, argument, news, poem …) is read through three lenses; a `thinking` method becomes questions only, a `making` process or a `practice` also gets `references/` |
 | `skills/<name>/SKILL.md` | one routine: frontmatter, run-rules block, purpose, input, step map, output |
 | `skills/<name>/step-guides/NN-<slug>.md` | optional long instructions for step NN; all guides are read before step 1 and applied at their step (a tool call between answers made models answer in hidden thinking) |
-| `skills/<name>/references/*.md` | only for `kind: making`: criteria, rules of thumb, anti-patterns and weak → good examples, in our own words; listed under `## References`, read before step 1, the result is checked against them |
+| `skills/<name>/references/*.md` | only for `kind: making` or `practice`: criteria, rules of thumb, anti-patterns and weak → good examples, in our own words; listed under `## References`, read before step 1, the result is checked against them |
 | `skills/<name>/SOURCE.md` | source, **move map** (one row per step: which source move it performs, explicit or inferred), interpretations; not read when running |
 | `docs/THEORY.md` | why routines look the way they do (proceduralization, thinking routines, scaffolding …) |
 | `templates/` | templates for `SKILL.md`, step files, `SOURCE.md` and the `references/` files of a making routine; `RUN_RULES.md` is the run-rules block copied into every routine (edit it there, then run `build_index.py`) |

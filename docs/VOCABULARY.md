@@ -12,10 +12,12 @@ It is not transitive: list every term it counts as.
 |---|---|---|
 | situation | something is happening or puzzling, not yet framed as a problem | |
 | observed-problem | a concrete failure or symptom that has happened: what, where, when | situation |
+| claim | a statement, belief or rule that someone holds or acts on | situation |
 | goal | what should exist or be true at the end, stated loosely | |
 | problem-statement | what is sought, what is given, and the requirements the answer must meet | goal |
 | framing | an explicit account of what a situation essentially is, with comparisons to test it | problem-statement |
 | root-cause | a cause of an observed problem that can be acted on | problem-statement |
+| foundation | where a chain of why-questions stops producing new questions (a circle, an accepted premise or a bare observation), and which of these it is: what the knowledge rests on | |
 | options | two or more alternatives to choose between | |
 | decision | a chosen option with its reasons | plan |
 | plan | a course of action not yet carried out: what, by whom, to achieve what | |

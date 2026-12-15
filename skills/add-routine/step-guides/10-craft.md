@@ -2,7 +2,7 @@
 
 **Question:** Which quality criteria, rules and examples does doing it well depend on?
 
-Only for a **making** process (step 2). In a thinking method the questions carry the method. In a making process part
+Only for a **making** process or a **practice** (step 2). In a thinking method the questions carry the method. In a making process part
 of the expertise is content: what a good result looks like, the defaults an expert reaches for, the mistakes they
 avoid. Questions alone would lose it, so it is kept, in our own words, in the routine's `references/` folder and the
 run checks its result against it.
@@ -18,7 +18,11 @@ run checks its result against it.
 4. **Examples:** for the most important criteria, a pair *weak → good* that you invent yourself, outside the
    material's examples, described in words or a few lines of code. An example shows a criterion; it does not copy one
    from the source.
-5. **Link to the steps:** name the step that produces what each criterion judges, and make sure the step map ends
+5. **For a practice:** criteria are what the person can feel, see or measure when it is done right (cues and feedback
+   signs), plus **safety limits** (when to stop, what not to do without a teacher). The routine cannot observe the
+   person: its steps give a cue and an action, then ask the person what they noticed, and the check step compares the
+   report with the criteria. If the practice can injure, say so in the routine's `## When not to use`.
+6. **Link to the steps:** name the step that produces what each criterion judges, and make sure the step map ends
    with a step that checks the result against `references/criteria.md` and loops back on a failed criterion
    (`IF a criterion fails GOTO <step> (MAX 2)`). Add that step now if step 6 did not have it.
 

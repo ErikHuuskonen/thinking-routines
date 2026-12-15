@@ -4,6 +4,7 @@
 - Author: <name>
 - Location: <chapter, page or timestamp>
 - Link: <if any>
+- Lens and kind: <author | actor | reader> · <thinking | making | practice> (add-routine step 2)
 
 ## Move map
 

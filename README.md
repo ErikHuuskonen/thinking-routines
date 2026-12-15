@@ -26,7 +26,9 @@ claude plugin update thinking-routines@thinking-routines
   nothing in the bank meets are logged locally to `~/.thinking-routines/gaps.md`: a list of what to learn next
 - `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone).
   If the material teaches a **making process** (e.g. how to design a good-looking web page), the routine also keeps
-  the craft's standard as criteria and examples in `references/`, and checks its result against them
+  the craft's standard as criteria and examples in `references/`, and checks its result against them. Any material
+  works, also an argument, a news story or a poem: the method is read from what its author does, what its people do,
+  or what it asks of its reader. Bodily skills become `practice` routines that guide you and ask what you noticed
 
 **Memory.** Every run builds on a local memory of the project (git repository) or, outside a project, of the
 conversation, and adds to it: the current framing, terms and facts, assumptions and their status, open questions for

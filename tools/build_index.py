@@ -36,7 +36,8 @@ REPEAT_RE = re.compile(r"^REPEAT\s+(\d+)(?:-(\d+))?\s+UNTIL\s+\S.*\(MAX\s+(\d+)\
 IF_RE = re.compile(r"^IF\s+\S.*\s+GOTO\s+(\d+|END)(?:\s+\(MAX\s+(\d+)\))?\s*$")
 STEP_FILE_RE = re.compile(r"^step-guides/(\d{2})-[a-z0-9-]+\.md$")
 REFERENCE_RE = re.compile(r"^-\s+(references/[a-z0-9-]+\.md):\s+\S")
-KINDS = ("thinking", "making")
+KINDS = ("thinking", "making", "practice")
+NEEDS_REFERENCES = ("making", "practice")
 REQUIRED_SECTIONS = ("Purpose", "Input", "Steps", "Output")
 MAX_DESCRIPTION = 250
 
@@ -237,8 +238,8 @@ def check_references(sections: dict[str, list[str]], routine: Routine) -> None:
     present = {f"references/{p.name}" for p in folder.iterdir()} if folder.is_dir() else set()
     for path in sorted(present - listed):
         routine.error(f"{path} is not listed under ## References")
-    if kind == "making" and "references/criteria.md" not in listed:
-        routine.error("kind: making needs references/criteria.md, listed under ## References")
+    if kind in NEEDS_REFERENCES and "references/criteria.md" not in listed:
+        routine.error(f"kind: {kind} needs references/criteria.md, listed under ## References")
     if present and "References" not in sections:
         routine.error("references/ exists but SKILL.md has no ## References section")
 
@@ -379,8 +380,8 @@ def render(routines: list[Routine]) -> str:
         lines.append("_(no routines yet)_\n")
     for r in routines:
         flow = " ".join(part for part in (f"↻{r.loops}" if r.loops else "", f"⑂{r.branches}" if r.branches else "") if part)
-        if r.meta.get("kind") == "making":
-            flow = f"{flow} · making".lstrip(" ·")
+        if r.meta.get("kind") in NEEDS_REFERENCES:
+            flow = f"{flow} · {r.meta['kind']}".lstrip(" ·")
         io = f"{', '.join(parse_list(r.meta.get('needs', '')))} → {', '.join(parse_list(r.meta.get('output-kind', '')))}"
         flow = f"{flow} · {io}".lstrip(" ·")
         tags = r.meta.get("tags", "").strip("[]")

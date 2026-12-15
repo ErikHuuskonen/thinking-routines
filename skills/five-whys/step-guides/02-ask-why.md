@@ -12,7 +12,9 @@
 
 - Blaming a person ("X was careless"). Ask instead why the process allowed the mistake.
 - Jumping several links at once. Each round is one step down.
-- Stopping at a cause outside anyone's control (weather, "bad luck"): that is not actionable.
+- Stopping at a cause outside anyone's control (weather, "bad luck"): that is not actionable. Ask once more; if no
+  further why can be answered, the chain has reached its foundation (step 6), which is a result in its own right.
+- Not noticing a circle: if an answer restates an earlier one in other words, stop; the chain has closed.
 
 ## Example
 

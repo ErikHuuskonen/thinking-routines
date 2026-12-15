@@ -27,7 +27,12 @@ class FiveWhysTraceTests(unittest.TestCase):
     def test_valid_run_with_loop(self):
         text, warn = self.verdict("1 2 2 2 3 4 5 END")
         self.assertFalse(warn, text)
-        self.assertIn("5/5 steps", text)
+        self.assertIn("5/6 steps", text)
+
+    def test_foundation_path_skips_the_fix(self):
+        text, warn = self.verdict("1 2 2 2 3 6 END")
+        self.assertFalse(warn, text)
+        self.assertIn("skipped by branch: 4, 5", text)
 
     def test_skipped_step_is_reported(self):
         text, warn = self.verdict("1 2 4 5 END")
@@ -89,7 +94,7 @@ class InProgressAndHookTests(unittest.TestCase):
     def test_no_trace_reports_progress(self):
         text, warn = check_trace.report("Routine: five-whys\n### 1. a\n### 2. b\n")
         self.assertFalse(warn)
-        self.assertIn("in progress, answered steps 1, 2 of 5", text)
+        self.assertIn("in progress, answered steps 1, 2 of 6", text)
 
     def test_unknown_routine_is_ignored(self):
         self.assertIsNone(check_trace.report("Routine: no-such-routine\nTrace: 1 END\n"))
