@@ -25,5 +25,6 @@ It is not transitive: list every term it counts as.
 | design | the structure of a system or artifact to be built, with the reason for each part | plan |
 | solution | an answer to a problem statement, worked out and checked | |
 | risk-list | the ways a plan is likely to fail, ranked, with changes to the plan | |
+| text | a finished piece of writing for readers: an article, essay, report or reportage | |
 | material | a book, transcript, notes or conversation that teaches a method | |
 | routine | an executable routine in this bank | |

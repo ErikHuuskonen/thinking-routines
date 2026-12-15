@@ -26,6 +26,7 @@ what each of those routines needs first. A row with no routine is a gap in the b
 | design | the structure of a system or artifact to be built, with the reason for each part | system-design | system-design: goal |
 | solution | an answer to a problem statement, worked out and checked | polya-four-phases | polya-four-phases: problem-statement |
 | risk-list | the ways a plan is likely to fail, ranked, with changes to the plan | pre-mortem | pre-mortem: plan |
+| text | a finished piece of writing for readers: an article, essay, report or reportage | immersive-reportage | immersive-reportage: goal |
 | material | a book, transcript, notes or conversation that teaches a method | — | — |
 | routine | an executable routine in this bank | add-routine | add-routine: material |
 
@@ -46,6 +47,7 @@ Situations, in the user's words, in which each routine is the likely fit.
 - **argument-schemes** (claim → assessment): someone argues for something and I am not sure it holds; an expert, a study, a statistic or an analogy is used to settle a question; I need to make a case and want to find its weak points first; a debate goes round in circles
 - **essence-analogy** (situation → framing): it is unclear what is really going on; a comparison or label is used for the situation without being checked; stuck in the obvious way of seeing it
 - **five-whys** (situation → root-cause, foundation): the same failure keeps coming back; a fix treated the symptom, not the cause; an incident needs a cause that can be acted on; a belief or rule is taken for granted and nobody knows what it rests on
+- **immersive-reportage** (goal → text): I want to write about a game, app, theme park or other made world, not review it; everyone talks about something and I want to report from inside it; I spend time inside a system and want to understand what it really values
 - **polya-four-phases** (problem-statement → solution, plan): it is clear what is sought but not how to get there; no method comes to mind; a first attempt failed and a new plan is needed
 - **pre-mortem** (plan → risk-list): about to commit to a plan, launch or change; everyone agrees with the plan too easily; the plan can still be adjusted
 - **system-design** (goal → design): a service, backend or data pipeline has to be built; nobody knows how much load the system must take; an architecture is proposed without numbers
