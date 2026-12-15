@@ -64,8 +64,9 @@ people in it do, what it asks of its reader) and keeps the method that transfers
 
 ## Purpose
 
-Make a method explicit, reusable and executable: find the method in the material, decompose it into the moves an
-expert makes, give each move one triggering question, add the control flow, capture the craft knowledge a making
+Make a method explicit, reusable and executable: find the method in the material, establish what it started from
+(the resources it presupposes, its maker, what making it required), reverse-engineer the moves that turned that start
+into the result, including the tacit ones, give each move one triggering question, add the control flow, capture the craft knowledge a making
 process depends on, test transfer to unrelated problems, and store the result as a routine. The routine keeps the
 method (and, for a making process, its standards) and drops the material's specific content and context.
 
@@ -93,24 +94,26 @@ method (and, for a making process, its standards) and drops the material's speci
    IF an existing routine covers it GOTO END
 4. For what kind of problem is the method meant, and when does it not fit?
    Done when: a "use when" sentence, 2–4 signals in a user's words, a "not when" case, and what it needs as a term of `docs/VOCABULARY.md`.
-5. Which moves does an expert make, in order, including those the material leaves implicit? → step-guides/05-moves.md
-   Done when: every move is marked explicit (with its location) or inferred (with the reason).
-6. Which single question triggers each move?                                       → step-guides/06-questions.md
+5. What did the material presuppose, who made it, and what had to exist before it could be started?  → step-guides/05-presuppositions.md
+   Done when: a start state (resources, maker, prerequisites) and the result's distinctive features are listed, each sourced or marked inferred.
+6. Which moves turned that start state into the result, reasoned back from the result's features? → step-guides/06-moves.md
+   Done when: every move is explicit (location) or inferred (which resource and feature it links), and replaying them forward reaches the result.
+7. Which single question triggers each move?                                       → step-guides/07-questions.md
    Done when: one answerable question per move, naming nothing from the material.
-7. Where does the method repeat or branch, and what ends each loop?                → step-guides/07-control-flow.md
-8. How can one tell that each step is done?
+8. Where does the method repeat or branch, and what ends each loop?                → step-guides/08-control-flow.md
+9. How can one tell that each step is done?
    Done when: every step whose end is not obvious has an observable `Done when:`.
-9. What should the routine produce at the end?
+10. What should the routine produce at the end?
    Done when: a concrete form from the answers and its term in `docs/VOCABULARY.md` (add a term only if none fits); steps feed the memory.
-   IF the kind from step 2 is thinking GOTO 11
-10. Which criteria, cues, rules and examples does doing it well depend on?          → step-guides/10-craft.md
+   IF the kind from step 2 is thinking GOTO 12
+11. Which criteria, cues, rules and examples does doing it well depend on?          → step-guides/11-craft.md
     Done when: every criterion is observable, every example shows a good and a weak result, and a step checks the result.
-11. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/11-transfer.md
-    IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)
-    IF a criterion or example from step 10 was unclear, missing or one-sided GOTO 10 (MAX 1)
-12. Is the draft faithful to the method yet free of the material's wording, examples and context?
-    IF not GOTO 6 (MAX 1)
-13. Write the routine files, check them and add them to the bank.                  → step-guides/13-write.md
+12. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/12-transfer.md
+    IF a step was unclear, missing, redundant or out of order GOTO 7 (MAX 2)
+    IF a criterion or example from step 11 was unclear, missing or one-sided GOTO 11 (MAX 1)
+13. Is the draft faithful to the method yet free of the material's wording, examples and context?
+    IF not GOTO 7 (MAX 1)
+14. Write the routine files, check them and add them to the bank.                  → step-guides/14-write.md
     Done when: `python3 tools/build_index.py` reports 0 errors.
 
 ## Output
@@ -119,4 +122,4 @@ method (and, for a making process, its standards) and drops the material's speci
 - **Ended at step 3:** the existing routine, and a proposed edit if the material adds something.
 - **Otherwise:** the new routine's path and slash command; a table *source move → step → explicit/inferred*;
   for a making process, the `references/` files and which step checks against them; the transfer-test findings;
-  the interpretations recorded in `SOURCE.md`; and the update commands from step 13.
+  the interpretations recorded in `SOURCE.md`; and the update commands from step 14.

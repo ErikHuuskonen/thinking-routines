@@ -25,7 +25,7 @@ poem. Read the material through all three lenses, then keep the method that best
    - **thinking**: the questions alone carry it (an argument pattern, a way of reading, a decision procedure);
    - **making**: a result is made, and doing it well needs criteria and examples (a text, a design, a poem in a form);
    - **practice**: a person does it in the body or the physical world, which Claude cannot perform or observe.
-5. Record the lens and the kind in the routine's `SOURCE.md` (step 13).
+5. Record the lens and the kind in the routine's `SOURCE.md` (step 14).
 
 ## Watch out for
 

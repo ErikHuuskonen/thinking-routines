@@ -18,6 +18,7 @@ It is not transitive: list every term it counts as.
 | framing | an explicit account of what a situation essentially is, with comparisons to test it | problem-statement |
 | root-cause | a cause of an observed problem that can be acted on | problem-statement |
 | foundation | where a chain of why-questions stops producing new questions (a circle, an accepted premise or a bare observation), and which of these it is: what the knowledge rests on | |
+| assessment | a judgement of how well a claim or argument holds: its premises, the patterns of its inferences, and which tests it passes, fails or leaves open | |
 | options | two or more alternatives to choose between | |
 | decision | a chosen option with its reasons | plan |
 | plan | a course of action not yet carried out: what, by whom, to achieve what | |
