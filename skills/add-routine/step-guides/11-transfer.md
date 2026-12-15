@@ -13,7 +13,9 @@ A routine that only works on the source's own examples has not been proceduraliz
    · redundant (the answer repeated an earlier step) · wrong order.
 4. Check that the output from step 9 can be produced from the answers.
    For a making process, also judge each imagined result against `references/criteria.md` from step 10: a criterion
-   that cannot be checked on the result is unclear; a weak result that passes every criterion means one is missing.
+   that cannot be checked on the result is unclear; a weak result that passes every criterion means one is missing;
+   advice that holds only for the source's kind of example (e.g. only read-heavy systems) is one-sided. Any of these
+   sends you back to step 10, not step 6.
 5. **Second-run test:** for one of the problems, write the memory the first run would leave (run-routine §4), add
    one answer the user might give to its open questions, and run the draft again on top of it. The second run must
    add state items the first did not have (a new frame, context, a tested assumption, a new question). If it only

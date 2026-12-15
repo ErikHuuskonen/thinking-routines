@@ -98,6 +98,7 @@ method (and, for a making process, its standards) and drops the material's speci
     Done when: every criterion is observable, every example shows a good and a weak result, and a step checks the result.
 11. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/11-transfer.md
     IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)
+    IF a criterion or example from step 10 was unclear, missing or one-sided GOTO 10 (MAX 1)
 12. Is the draft faithful to the method yet free of the material's wording, examples and context?
     IF not GOTO 6 (MAX 1)
 13. Write the routine files, check them and add them to the bank.                  → step-guides/13-write.md
