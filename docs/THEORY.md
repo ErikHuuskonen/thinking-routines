@@ -18,8 +18,9 @@ executes the result.
 | **Cognitive scripting** | Representing a thought process as a predefined sequence of actions (cf. scripts, Schank & Abelson 1977). | the step map with `REPEAT` and `IF … GOTO` |
 | **Cognitive scaffolding** | Supporting and guiding thinking with a predefined structure that the learner could not yet keep up alone (Wood, Bruner & Ross 1976). | `Done when:` criteria, step files, the state file |
 | **Reasoning procedure** | A systematic method of reasoning. | the routine as executed by the model |
+| **Craft knowledge and standards** | In a making process (design, writing) expertise includes the standard a result must meet, which apprentices learn from modelled examples and articulated criteria (Collins, Brown & Newman 1989); a pattern pairs a recurring problem with the core of its solution and the reasons it works (Alexander et al. 1977). | `kind: making`, `add-routine` step 10, `references/criteria.md` and `examples.md` |
 | **Making thinking visible** | Externalizing expert thinking so it can be observed and practised (Collins, Brown & Newman 1989; Ritchhart et al. 2011). | each step's answer is written under its own heading |
-| **Transfer** | Applying what was learned to new, different situations (Perkins & Salomon 1992). | `add-routine` step 10: test on two unrelated problems |
+| **Transfer** | Applying what was learned to new, different situations (Perkins & Salomon 1992). | `add-routine` step 11: test on two unrelated problems |
 
 ## Why this suits language models
 
@@ -37,9 +38,12 @@ Wei et al. 2022), planning before solving (Plan-and-Solve, Wang et al. 2023), de
 4. **Control flow is explicit and bounded**: loops and branches in a fixed syntax, every loop with a `MAX` (scripting).
 5. **Completion criteria** make each step checkable (scaffolding).
 6. **Transfer test before adding**: a routine must work on problems unlike its source's examples.
+7. **A making process keeps its standard**: criteria and weak → good examples in our own words, and a final step that
+   checks the result against them; otherwise the routine reproduces the process but not its quality.
 
 ## References
 
+- Alexander, C., Ishikawa, S., & Silverstein, M. (1977). *A pattern language: Towns, buildings, construction*. Oxford University Press.
 - Anderson, J. R. (1982). Acquisition of cognitive skill. *Psychological Review*, 89(4), 369–406. https://doi.org/10.1037/0033-295X.89.4.369
 - Collins, A., Brown, J. S., & Newman, S. E. (1989). Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics. In L. B. Resnick (Ed.), *Knowing, learning, and instruction* (pp. 453–494). Erlbaum.
 - Crandall, B., Klein, G., & Hoffman, R. R. (2006). *Working minds: A practitioner's guide to cognitive task analysis*. MIT Press. https://doi.org/10.7551/mitpress/7304.001.0001
