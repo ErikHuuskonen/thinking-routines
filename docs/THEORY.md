@@ -12,20 +12,21 @@ executes the result.
 |---|---|---|
 | **Thinking routines** | Repeatable sets of questions or short sequences of steps that guide thinking. Harvard's Project Zero defines them as simple structures that scaffold and support thinking, and keeps a Thinking Routines Toolbox (Ritchhart, Church & Morrison 2011). | the unit of this repo: one routine = one method |
 | **Proceduralization** | Turning conceptual or declarative knowledge into an applicable procedure (Anderson 1982). | `add-routine` steps 2 and 5: description → ordered moves |
-| **Cognitive task analysis** | Eliciting the mental moves, cues and decision points of expert performance, including the tacit ones (Crandall, Klein & Hoffman 2006). | `add-routine` step 5: explicit and inferred moves |
+| **Cognitive task analysis** | Eliciting the mental moves, cues and decision points of expert performance, including the tacit ones (Crandall, Klein & Hoffman 2006). | `add-routine` step 6: explicit and inferred moves |
 | **Guided inquiry** | Guiding thinking with systematic questions. | every step is one question |
-| **Socratic questioning** | A question-based method for examining assumptions, concepts and inferences (Paul & Elder). | question types in `add-routine` step 6 |
+| **Abduction** | Reasoning from an observed result to the explanation that would best account for it (Peirce); plausible, not certain, so it must be checked. | `add-routine` steps 5–6: the start state and result are fixed, the moves between them are inferred and replayed forward |
+| **Socratic questioning** | A question-based method for examining assumptions, concepts and inferences (Paul & Elder). | question types in `add-routine` step 7 |
 | **Cognitive scripting** | Representing a thought process as a predefined sequence of actions (cf. scripts, Schank & Abelson 1977). | the step map with `REPEAT` and `IF … GOTO` |
 | **Cognitive scaffolding** | Supporting and guiding thinking with a predefined structure that the learner could not yet keep up alone (Wood, Bruner & Ross 1976). | `Done when:` criteria, step files, the state file |
 | **Reasoning procedure** | A systematic method of reasoning. | the routine as executed by the model |
-| **Craft knowledge and standards** | In a making process (design, writing) expertise includes the standard a result must meet, which apprentices learn from modelled examples and articulated criteria (Collins, Brown & Newman 1989); a pattern pairs a recurring problem with the core of its solution and the reasons it works (Alexander et al. 1977). | `kind: making`, `add-routine` step 10, `references/criteria.md` and `examples.md` |
+| **Craft knowledge and standards** | In a making process (design, writing) expertise includes the standard a result must meet, which apprentices learn from modelled examples and articulated criteria (Collins, Brown & Newman 1989); a pattern pairs a recurring problem with the core of its solution and the reasons it works (Alexander et al. 1977). | `kind: making`, `add-routine` step 11, `references/criteria.md` and `examples.md` |
 | **Problem → solution indexes** | TRIZ maps a problem, recast in general terms, to the principles that solve that kind of problem (Altshuller); a pattern language links each pattern to the problem it solves and to the patterns that solve the new problems its solution creates (Alexander et al. 1977). | `docs/VOCABULARY.md`, `PROBLEM_MAP.md` (routines by output, chains), `suggest-routine` |
 | **Knowing how vs. knowing that** | Knowing how to do something is not reducible to knowing facts about it (Ryle 1949); part of skill is tacit, known but not fully sayable (Polanyi 1966); rules help beginners, while experts act on recognised situations (Dreyfus & Dreyfus 1986). | routines are scaffolds, not the skill itself; `kind: practice` guides the person and asks for their report |
 | **Move analysis of texts** | Every genre is a sequence of rhetorical moves that writers repeat (Swales 1990): any text, not only instructions, shows the moves of its author. | `add-routine` step 2: the three lenses (author, actor, reader) |
-| **Argumentation schemes** | Everyday arguments follow recurring patterns (from analogy, from authority, from consequences …), each with critical questions that test it (Walton, Reed & Macagno 2008). | `add-routine` step 5: an argument's inferences become steps and their critical questions become checks |
+| **Argumentation schemes** | Everyday arguments follow recurring patterns (from analogy, from authority, from consequences …), each with critical questions that test it (Walton, Reed & Macagno 2008). | `add-routine` step 6: an argument's inferences become steps and their critical questions become checks |
 | **Agrippa's trilemma** | A chain of justification ends in a circle, an accepted premise, or a regress cut off at some point (Sextus Empiricus; Albert 1968). Where it ends shows what the knowledge rests on. | `foundation` in `docs/VOCABULARY.md`; `five-whys` step 6 |
 | **Making thinking visible** | Externalizing expert thinking so it can be observed and practised (Collins, Brown & Newman 1989; Ritchhart et al. 2011). | each step's answer is written under its own heading |
-| **Transfer** | Applying what was learned to new, different situations (Perkins & Salomon 1992). | `add-routine` step 11: test on two unrelated problems |
+| **Transfer** | Applying what was learned to new, different situations (Perkins & Salomon 1992). | `add-routine` step 12: test on two unrelated problems |
 
 ## Why this suits language models
 
@@ -59,6 +60,7 @@ Wei et al. 2022), planning before solving (Plan-and-Solve, Wang et al. 2023), de
 - Collins, A., Brown, J. S., & Newman, S. E. (1989). Cognitive apprenticeship: Teaching the crafts of reading, writing, and mathematics. In L. B. Resnick (Ed.), *Knowing, learning, and instruction* (pp. 453–494). Erlbaum.
 - Crandall, B., Klein, G., & Hoffman, R. R. (2006). *Working minds: A practitioner's guide to cognitive task analysis*. MIT Press. https://doi.org/10.7551/mitpress/7304.001.0001
 - Polanyi, M. (1966). *The tacit dimension*. Doubleday.
+- Peirce, C. S. (1903). Harvard lectures on pragmatism, lecture VII. In *Collected Papers*, vol. 5 (1934). Harvard University Press.
 - Paul, R., & Elder, L. (2016). *The thinker's guide to Socratic questioning*. Foundation for Critical Thinking.
 - Perkins, D. N., & Salomon, G. (1992). Transfer of learning. In *International encyclopedia of education* (2nd ed.). Pergamon.
 - Ritchhart, R., Church, M., & Morrison, K. (2011). *Making thinking visible: How to promote engagement, understanding, and independence for all learners*. Jossey-Bass.
