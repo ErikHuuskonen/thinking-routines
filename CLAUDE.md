@@ -47,6 +47,11 @@ The repo is a Claude Code **plugin** (`.claude-plugin/`). Installed, every routi
 - **Memory** (`tools/memory.py`, run-routine §4): running a routine loads or creates one local memory per project (git
   repository) or, outside a project, per conversation; the run builds on it and adds to it. Never in a repository;
   adding or suggesting a routine never creates it.
+- **With knowledge-bucket** (a separate, private plugin and library): if a clone is on the machine, the memory loader
+  also shows its shelves, a run reads fitting sources and names them by kb ID, and the memory records them; the
+  knowledge-bucket plugin's `/kb-push` then turns the memory into a conversation entry linked to those sources. The
+  memory's location rule is shared with knowledge-bucket's `tools/locate.py`: keep the two in step. Nothing from the
+  library is ever written into this public repository.
 
 ## Run verification
 

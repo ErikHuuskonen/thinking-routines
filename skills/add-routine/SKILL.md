@@ -3,7 +3,7 @@ name: add-routine
 description: Turn the thinking method in material the user gives (book, essay, paper, video or podcast transcript, notes, conversation) into a new executable routine in this bank.
 argument-hint: "<the material, a file path, or 'this conversation'>"
 disable-model-invocation: true
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 tags: [meta, proceduralization, routine-design]
 ---
 
@@ -20,6 +20,9 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
 
 - Start with `Routine: <name>` (the `name:` of this file's frontmatter, e.g. `Routine: five-whys`), then `Problem: <one sentence>`,
   then `Builds on: <the memory's current frame and the items you will use, by ID; or "empty memory">`, then the `## Input` items.
+- If a knowledge bucket is shown and a shelf fits the problem, read its `INDEX.md` and the fitting `entry.md` files
+  before step 1; name the sources you use by kb ID in `Builds on:` (also sources pulled earlier in the conversation),
+  cite them by ID in the answers, and record each in the memory as a context item `- [Cn] kb-NNNN: what it adds`.
 - Work from the memory's current frame and items, and from the conversation since. Where the memory's log holds an
   earlier answer of this routine to the same step, build on it or contest it; do not repeat it.
 - Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.

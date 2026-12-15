@@ -13,6 +13,10 @@ Usage:
     python3 tools/memory.py count <file>                           print the number of state items
 
 The files live under $THINKING_ROUTINES_HOME (default ~/.thinking-routines)/memory/, never in a repository.
+
+If a clone of a knowledge-bucket library is on this machine ($KNOWLEDGE_BUCKET, ~/knowledge-bucket,
+~/Desktop/knowledge-bucket, /home/user/knowledge-bucket), `load` also prints its shelves, so the run can use its
+sources. Nothing from the library is stored here; the knowledge-bucket plugin finds this memory the same way.
 """
 from __future__ import annotations
 
@@ -72,6 +76,26 @@ def memory_path(cwd: Path, session_id: str) -> tuple[Path, str]:
     return home() / "conversations" / f"{session}.md", f"Conversation: {session}"
 
 
+def knowledge_bucket() -> Path | None:
+    """A local clone of a knowledge-bucket library (tools/kb.py and TAXONOMY.md); $KNOWLEDGE_BUCKET, if set, is the only place looked at."""
+    explicit = os.environ.get("KNOWLEDGE_BUCKET", "")
+    paths = [explicit] if explicit else ["~/knowledge-bucket", "~/Desktop/knowledge-bucket", "/home/user/knowledge-bucket"]
+    for raw in paths:
+        path = Path(raw).expanduser()
+        if (path / "tools" / "kb.py").is_file() and (path / "TAXONOMY.md").is_file():
+            return path
+    return None
+
+
+def bucket_view(clone: Path) -> str:
+    """The library's shelf lines (one per shelf), with the path to read entries from."""
+    shelves = [line for line in (clone / "TAXONOMY.md").read_text(encoding="utf-8").splitlines()
+               if line.lstrip().startswith("- [")]
+    body = "\n".join(shelves) if shelves else "(no shelves yet)"
+    return (f"Knowledge bucket: {clone} (shelf · sources · scope; read library/<shelf>/INDEX.md, then entry.md)\n"
+            f"{body}")
+
+
 def count_state(text: str) -> int:
     """Number of state items (the part of the memory that grows with new knowledge)."""
     state = text.split("\n## Runs", 1)[0]
@@ -107,7 +131,9 @@ def load(routine_dir: str, session_id: str, cwd: Path | None = None) -> str:
     routine = None if routine_dir in ("", "-") else Path(routine_dir).name
     head = (f"Memory file: {path}\n{key} · state items: {items} · runs: {runs}"
             + (" · created now (empty)" if created else ""))
-    return f"{head}\n\n````markdown\n{view(text, routine)}\n````"
+    shown = f"{head}\n\n````markdown\n{view(text, routine)}\n````"
+    clone = knowledge_bucket()
+    return shown + ("\n\n" + bucket_view(clone) if clone else "")
 
 
 def main(argv: list[str]) -> int:

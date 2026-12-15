@@ -34,7 +34,8 @@ class MemoryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        self.env = mock.patch.dict(os.environ, {"THINKING_ROUTINES_HOME": str(self.root / "home")})
+        self.env = mock.patch.dict(os.environ, {"THINKING_ROUTINES_HOME": str(self.root / "home"),
+                                                "KNOWLEDGE_BUCKET": str(self.root / "no-bucket")})
         self.env.start()
         self.work = self.root / "work"
         self.work.mkdir()
@@ -69,6 +70,17 @@ class MemoryTests(unittest.TestCase):
         shown = memory.load("/x/skills/add-routine", "s3", cwd=self.work)
         self.assertIn("no memory", shown)
         self.assertFalse(memory.memory_path(self.work, "s3")[0].exists())
+
+    def test_load_shows_the_knowledge_bucket_shelves_when_a_clone_exists(self):
+        self.assertNotIn("Knowledge bucket", memory.load("-", "s4", cwd=self.work))
+        bucket = self.root / "no-bucket"
+        (bucket / "tools").mkdir(parents=True)
+        (bucket / "tools" / "kb.py").write_text("")
+        (bucket / "TAXONOMY.md").write_text("# Taxonomy\n\nintro line\n- [analogy](library/analogy/INDEX.md) · 1 · scope\n")
+        shown = memory.load("-", "s4", cwd=self.work)
+        self.assertIn(f"Knowledge bucket: {bucket}", shown)
+        self.assertIn("- [analogy](library/analogy/INDEX.md) · 1 · scope", shown)
+        self.assertNotIn("intro line", shown)
 
     def test_state_items_are_counted_without_the_log(self):
         self.assertEqual(memory.count_state(FILLED), 4)

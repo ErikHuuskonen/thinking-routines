@@ -2,7 +2,7 @@
 name: run-routine
 description: Run or resume a routine from the thinking-routines bank by its name. Use only when the user names a routine of the bank (or says "the routine") and asks to run or continue it.
 argument-hint: <routine-name> [problem, or empty to use the conversation]
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
 ---
 
 # Run a routine
@@ -82,7 +82,8 @@ path; it lives under `~/.thinking-routines/memory/`, never in a repository. Only
 
 ```
 ## Frame         - [F2] the current framing of the problem (- [F1] … (superseded by F2))
-## Context       - [C1] term, distinction or fact, with what it means here
+## Context       - [C1] term, distinction or fact, with what it means here; a knowledge-bucket source as
+                   - [C2] kb-0007: what the source adds here
 ## Assumptions   - [A1] assumption · supported | unsupported | unknown
 ## Questions     - [Q1] open question only the user can answer, most decisive first
 ## Answered      - [Q1] question → the user's answer
@@ -92,6 +93,8 @@ path; it lives under `~/.thinking-routines/memory/`, never in a repository. Only
 - [3.1] the answer to step 1 in 1-3 lines   (repeats: [3.2r2])
 ```
 
+- **Knowledge bucket:** if the loader shows one, fitting sources are read before step 1 and named by kb ID; the
+  knowledge-bucket plugin's `/kb-push` later turns this memory into a conversation entry linked to those sources.
 - **Before step 1:** write `Builds on:` from the state. Move questions the user has answered in the conversation
   since the last run to `## Answered`. Start from the current frame.
 - **During the run:** use the items by ID. Where this routine answered the same step in an earlier run, build on that
