@@ -28,7 +28,8 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
 - Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.
   If a step does not apply, write `Not applicable:` and one reason.
 - `→ step-guides/…`: before step 1, read every step guide the step map links (in this routine's folder,
-  `${CLAUDE_SKILL_DIR}`), all at once; apply each one at its step.
+  `${CLAUDE_SKILL_DIR}`), all at once; apply each one at its step. If the routine has a `## References` section,
+  read every file it lists at the same time; they are the standard the result is made to and checked against.
 - Write every answer as visible text under its heading, in one continuous reply. If a step needs a tool call (a file,
   a command), write the answers so far first. An answer only in your thinking does not count: the trace check looks for the headings.
 - `Done when:` must hold before you move on.

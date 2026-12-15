@@ -63,5 +63,63 @@ class AnswerRuleTests(unittest.TestCase):
             self.assertEqual(build_index.load(folder).errors, [])
 
 
+class ReferencesTests(unittest.TestCase):
+    """A making routine lists its references/ files; the checker keeps the list and the folder in step."""
+
+    def copy_five_whys(self, tmp: str) -> Path:
+        source = build_index.ROUTINES / "five-whys"
+        folder = Path(tmp) / "five-whys"
+        (folder / "step-guides").mkdir(parents=True)
+        for name in ("SKILL.md", "SOURCE.md"):
+            (folder / name).write_text((source / name).read_text(encoding="utf-8"), encoding="utf-8")
+        for guide in (source / "step-guides").iterdir():
+            (folder / "step-guides" / guide.name).write_text(guide.read_text(encoding="utf-8"), encoding="utf-8")
+        return folder
+
+    def set_kind(self, folder: Path, kind: str, references: str | None) -> None:
+        skill = folder / "SKILL.md"
+        text = skill.read_text(encoding="utf-8").replace("\ntags:", f"\nkind: {kind}\ntags:", 1)
+        if references is not None:
+            text = text.replace("\n## Output", f"\n## References\n\n{references}\n\n## Output", 1)
+        skill.write_text(text, encoding="utf-8")
+
+    def test_thinking_routine_without_references_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "thinking", None)
+            self.assertEqual(build_index.load(folder).errors, [])
+
+    def test_making_routine_needs_listed_criteria(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "making", None)
+            self.assertTrue(any("references/criteria.md" in e for e in build_index.load(folder).errors))
+
+    def test_listed_files_must_exist_and_existing_files_must_be_listed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "making", "- references/criteria.md: what a good result satisfies")
+            self.assertTrue(any("does not exist" in e for e in build_index.load(folder).errors))
+            (folder / "references").mkdir()
+            (folder / "references" / "criteria.md").write_text("# Criteria\n", encoding="utf-8")
+            self.assertEqual(build_index.load(folder).errors, [])
+            (folder / "references" / "examples.md").write_text("# Examples\n", encoding="utf-8")
+            self.assertTrue(any("not listed" in e for e in build_index.load(folder).errors))
+
+    def test_unknown_kind_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "doing", None)
+            self.assertTrue(any("kind" in e for e in build_index.load(folder).errors))
+
+    def test_index_marks_making_routines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = self.copy_five_whys(tmp)
+            self.set_kind(folder, "making", "- references/criteria.md: what a good result satisfies")
+            (folder / "references").mkdir()
+            (folder / "references" / "criteria.md").write_text("# Criteria\n", encoding="utf-8")
+            self.assertIn("· making ·", build_index.render([build_index.load(folder)]))
+
+
 if __name__ == "__main__":
     unittest.main()

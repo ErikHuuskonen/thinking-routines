@@ -12,7 +12,7 @@ One row per step of the step map: which move of the source the step performs.
 | step | move | location in source | explicit / inferred |
 |---|---|---|---|
 | 1 | secure the material and record its source | — | inferred: repository rule (no routine from memory) |
-| 2 | state the method in one sentence | proceduralization (Anderson 1982) | explicit |
+| 2 | state the method in one sentence and its kind (thinking or making) | proceduralization (Anderson 1982); declarative vs. procedural knowledge | explicit; the kind split is inferred: craft knowledge is lost if only questions are kept |
 | 3 | check the bank for the same method | — | inferred: repository practice |
 | 4 | define the kind of problem and the limits | conditions of application | inferred |
 | 5 | decompose into moves, explicit and implicit | cognitive task analysis (Crandall, Klein & Hoffman 2006) | explicit |
@@ -20,9 +20,10 @@ One row per step of the step map: which move of the source the step performs.
 | 7 | make loops and branches explicit and bounded | scripts (Schank & Abelson 1977) | explicit |
 | 8 | add completion criteria | scaffolding (Wood, Bruner & Ross 1976) | explicit |
 | 9 | define the output | making thinking visible (Ritchhart et al. 2011) | explicit |
-| 10 | test transfer on two unrelated problems | transfer (Perkins & Salomon 1992) | explicit |
-| 11 | check fidelity and own wording | — | inferred: repository rule (public repo) |
-| 12 | write, check and add the files | — | inferred: repository practice |
+| 10 | capture criteria, rules and examples of a making process | cognitive apprenticeship: modelling and articulation of expert standards (Collins, Brown & Newman 1989); patterns as problem + solution + rationale (Alexander et al. 1977) | inferred: a craft's standards are content the questions cannot carry |
+| 11 | test transfer on two unrelated problems | transfer (Perkins & Salomon 1992) | explicit |
+| 12 | check fidelity and own wording | — | inferred: repository rule (public repo) |
+| 13 | write, check and add the files | — | inferred: repository practice |
 
 ## Interpretations
 
@@ -31,9 +32,14 @@ One row per step of the step map: which move of the source the step performs.
 - Step 6 applies guided inquiry and Socratic questioning (Paul & Elder): every move is triggered by one question.
 - Step 7 makes the script's control flow explicit (cognitive scripting, Schank & Abelson 1977).
 - Step 8 adds completion criteria as scaffolding (Wood, Bruner & Ross 1976).
-- Step 10 tests transfer to unrelated problems (Perkins & Salomon 1992); a routine that only fits its source's
+- Step 11 tests transfer to unrelated problems (Perkins & Salomon 1992); a routine that only fits its source's
   examples has not been proceduralized.
 - The format as a whole follows Project Zero's notion of thinking routines (Ritchhart, Church & Morrison 2011).
-- Step 9 and the second-run test in step 10 come from this bank's memory design (run-routine §4), inspired by
+- Step 9 and the second-run test in step 11 come from this bank's memory design (run-routine §4), inspired by
   structured analytic techniques (Heuer & Pherson), whose products change the analysis that follows: a routine
   must leave new frame, context, assumptions, questions or next steps, and a second run must add to the first.
+- Step 10 (added 15.12.2026) separates making processes from thinking methods. In a making process (designing a
+  page, writing a pitch) much of the expertise is the standard a result must meet; following only the questions
+  reproduces the process but not its quality. The standard is kept as observable criteria and invented weak → good
+  examples (cognitive apprenticeship, Collins, Brown & Newman 1989), and the routine ends by checking its result
+  against them.

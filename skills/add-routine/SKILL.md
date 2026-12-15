@@ -1,13 +1,13 @@
 ---
 name: add-routine
-description: Turn the thinking method in material the user gives (book, essay, paper, video or podcast transcript, notes, conversation) into a new executable routine in this bank.
+description: Turn the thinking method or making process in material the user gives (book, essay, paper, video or podcast transcript, notes, conversation) into a new executable routine in this bank.
 argument-hint: "<the material, a file path, or 'this conversation'>"
 disable-model-invocation: true
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/**), Write(~/.thinking-routines/memory/**), Edit(~/.thinking-routines/memory/**), Bash(python3 "${CLAUDE_SKILL_DIR}/../../tools/memory.py" load:*), Read(~/knowledge-bucket/**), Read(~/Desktop/knowledge-bucket/**), Read(//home/user/knowledge-bucket/**)
-tags: [meta, proceduralization, routine-design]
+tags: [meta, proceduralization, routine-design, craft-knowledge]
 ---
 
-# Add a routine (proceduralize a thinking method)
+# Add a routine (proceduralize a thinking method or a making process)
 
 <!-- run-rules: generated from templates/RUN_RULES.md by tools/build_index.py; do not edit here -->
 ## How to run
@@ -28,7 +28,8 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
 - Answer the steps in order, each under `### N. <short name>` (repeats: `### N (round r)`). Never skip, merge or reorder.
   If a step does not apply, write `Not applicable:` and one reason.
 - `→ step-guides/…`: before step 1, read every step guide the step map links (in this routine's folder,
-  `${CLAUDE_SKILL_DIR}`), all at once; apply each one at its step.
+  `${CLAUDE_SKILL_DIR}`), all at once; apply each one at its step. If the routine has a `## References` section,
+  read every file it lists at the same time; they are the standard the result is made to and checked against.
 - Write every answer as visible text under its heading, in one continuous reply. If a step needs a tool call (a file,
   a command), write the answers so far first. An answer only in your thinking does not count: the trace check looks for the headings.
 - `Done when:` must hold before you move on.
@@ -42,19 +43,28 @@ Memory of this project or conversation (loaded for this run; rules in `${CLAUDE_
   so far to the memory's `### Run` section, marked `(in progress)`.
 <!-- /run-rules -->
 
-Here "the problem" is **the material**: the routine turns the way of thinking described in it into an ordered
-question list (a cognitive protocol) that a language model can apply to new problems. Theory: `docs/THEORY.md`.
+Here "the problem" is **the material**: the routine turns the way of thinking or working described in it into an
+ordered question list (a cognitive protocol) that a language model can apply to new problems. Theory: `docs/THEORY.md`.
+
+The material teaches one of two kinds of method (step 2):
+
+- **thinking**: the questions alone carry the method (five whys, pre-mortem). The routine keeps the method and drops
+  the material's content.
+- **making**: doing it well also depends on craft knowledge in the material: quality criteria, rules of thumb and
+  what good and weak results look like (designing a web page, writing a pitch). The routine keeps the process as
+  questions and the craft knowledge, in our own words, as `references/` files the run checks its result against.
 
 ## Purpose
 
-Make a thinking method explicit, reusable and executable: find the method in the material, decompose it into the
-moves an expert makes, give each move one triggering question, add the control flow, test transfer to unrelated
-problems, and store the result as a routine. The routine keeps the method and drops the material's content.
+Make a method explicit, reusable and executable: find the method in the material, decompose it into the moves an
+expert makes, give each move one triggering question, add the control flow, capture the craft knowledge a making
+process depends on, test transfer to unrelated problems, and store the result as a routine. The routine keeps the
+method (and, for a making process, its standards) and drops the material's specific content and context.
 
 ## When not to use
 
 - No material has been given: ask for it first; never build a routine from memory of a source.
-- The material holds facts, opinions or a story but no way of thinking that could be repeated.
+- The material holds facts, opinions or a story but no way of thinking or working that could be repeated.
 - The method already exists in the bank: edit that routine instead.
 
 ## Input
@@ -67,7 +77,8 @@ problems, and store the result as a routine. The routine keeps the method and dr
 
 1. What is the material, and where exactly does the method appear in it?           → step-guides/01-material.md
    Done when: the method's passages are readable here and the source is recorded (work, author, location).
-2. What thinking method does it teach, as one sentence "to <goal>, <what the thinker does>"?
+2. What method does it teach, as one sentence "to <goal>, <what the thinker does>", and is it thinking or making?
+   Done when: the sentence is written and the kind is chosen: making if doing it well needs the material's criteria or examples.
    IF the material holds no repeatable method GOTO END
 3. Does the bank already contain this method? (read `INDEX.md`)
    IF an existing routine covers it GOTO END
@@ -81,12 +92,15 @@ problems, and store the result as a routine. The routine keeps the method and dr
 8. How can one tell that each step is done?
    Done when: every step whose end is not obvious has an observable `Done when:`.
 9. What should the routine produce at the end?
-   Done when: a concrete form (table, decision + reasons, list) from the answers; steps feed the memory (run-routine §4).
-10. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/10-transfer.md
+   Done when: a concrete form (table, decision + reasons, list, a made artifact) from the answers; steps feed the memory (run-routine §4).
+   IF the kind from step 2 is thinking GOTO 11
+10. Which quality criteria, rules and examples does doing it well depend on?       → step-guides/10-craft.md
+    Done when: every criterion is observable, every example shows a good and a weak result, and a step checks the result.
+11. Does the draft work on two unrelated problems of the kind from step 4?         → step-guides/11-transfer.md
     IF a step was unclear, missing, redundant or out of order GOTO 6 (MAX 2)
-11. Is the draft faithful to the method yet free of the material's wording, examples and context?
+12. Is the draft faithful to the method yet free of the material's wording, examples and context?
     IF not GOTO 6 (MAX 1)
-12. Write the routine files, check them and add them to the bank.                  → step-guides/12-write.md
+13. Write the routine files, check them and add them to the bank.                  → step-guides/13-write.md
     Done when: `python3 tools/build_index.py` reports 0 errors.
 
 ## Output
@@ -94,4 +108,5 @@ problems, and store the result as a routine. The routine keeps the method and dr
 - **Ended at step 2:** why the material has no repeatable method, and what material would.
 - **Ended at step 3:** the existing routine, and a proposed edit if the material adds something.
 - **Otherwise:** the new routine's path and slash command; a table *source move → step → explicit/inferred*;
-  the transfer-test findings; the interpretations recorded in `SOURCE.md`; and the update commands from step 12.
+  for a making process, the `references/` files and which step checks against them; the transfer-test findings;
+  the interpretations recorded in `SOURCE.md`; and the update commands from step 13.

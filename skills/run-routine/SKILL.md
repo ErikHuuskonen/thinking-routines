@@ -21,7 +21,8 @@ Arguments: $ARGUMENTS
   `## How to run` block (generated from `templates/RUN_RULES.md`); this file is then needed only for §4.
 - Otherwise the first argument is the routine name: read `${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`.
   If the name is missing or unknown, read the index and use the `suggest-routine` skill instead.
-- Read the routine's `SKILL.md` in full. Then read all of its `step-guides/` files at once, before step 1 (so that no tool call falls between two answers). Do **not** read `SOURCE.md`.
+- Read the routine's `SKILL.md` in full. Then read all of its `step-guides/` files, and every `references/` file its
+  `## References` section lists, at once, before step 1 (so that no tool call falls between two answers). Do **not** read `SOURCE.md`.
   Its `## How to run` block applies; its `!` line is not executed when read, so use the memory loaded below.
 - Memory of this project or conversation (§4), loaded for this run; logs of earlier runs show as headers only,
   so read the memory file's `### Run … · <name>` sections before step 1 if any exist:

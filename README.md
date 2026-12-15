@@ -22,7 +22,9 @@ claude plugin update thinking-routines@thinking-routines
 
 - `/five-whys` runs a routine on the current problem (also `/thinking-routines:five-whys`; add the problem after the command if you like)
 - "Which routine fits this?" or `/thinking-routines:suggest-routine` suggests routines from [`INDEX.md`](INDEX.md)
-- `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone)
+- `/add-routine <material>` turns the thinking method in a book, essay, paper, transcript or conversation into a new routine (from a local clone).
+  If the material teaches a **making process** (e.g. how to design a good-looking web page), the routine also keeps
+  the craft's standard as criteria and examples in `references/`, and checks its result against them
 
 **Memory.** Every run builds on a local memory of the project (git repository) or, outside a project, of the
 conversation, and adds to it: the current framing, terms and facts, assumptions and their status, open questions for
